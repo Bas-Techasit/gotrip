@@ -1,0 +1,38 @@
+# GoTrip
+
+แอปวางแผนทริปกับเพื่อนสำหรับ iOS (โปรเจคจบ) — Frontend: SwiftUI · Backend: Java Spring Boot · Database: PostgreSQL
+
+> สถานะ: M0 — กำลังตั้งโปรเจค
+
+## โครงสร้าง repo
+
+| โฟลเดอร์ | เนื้อหา |
+| --- | --- |
+| `apps/ios/` | แอป iOS (SwiftUI, iOS 27) |
+| `backend/` | API (Spring Boot, Java 25, Gradle) |
+| `api/` | สัญญา API (`openapi.yaml`) ใช้ร่วมกันทั้งสองฝั่ง |
+| `infra/` | Docker Compose สำหรับ dev และ staging |
+| `docs/` | PRD, ADR, สคริปต์เดโม |
+| `.github/` | CI/CD workflows, PR และ issue templates |
+
+## สิ่งที่ต้องติดตั้ง
+
+- Xcode 27.2 (iOS 27 Simulator)
+- JDK 25
+- Docker Desktop หรือ OrbStack
+- GitHub CLI (`gh`)
+
+## เริ่มใช้งาน
+
+_จะเพิ่มเมื่อจบ M0 (`make dev`, `make test`)_
+
+## เอกสาร
+
+- [PRD](docs/PRD.md)
+- [Architecture Decision Records](docs/adr/)
+
+## วิธีทำงานใน repo นี้
+
+- ทุกการเปลี่ยนแปลงผ่าน Pull Request และ CI ต้องผ่านก่อน merge
+- ชื่อ branch: `feat/<issue>-<slug>`, `fix/…`, `chore/…`, `docs/…`
+- Commit ตาม [Conventional Commits](https://www.conventionalcommits.org/)

@@ -1,0 +1,48 @@
+# ---------- macOS ----------
+.DS_Store
+.AppleDouble
+.LSOverride
+
+# ---------- Xcode / Swift (apps/ios) ----------
+DerivedData/
+xcuserdata/
+*.xcuserstate
+*.xcscmblueprint
+*.moved-aside
+.build/
+.swiftpm/
+*.ipa
+*.dSYM.zip
+*.dSYM
+# Swift OpenAPI Generator output (สร้างใหม่ทุกครั้งตอน build)
+apps/ios/**/GeneratedSources/
+
+# ---------- Java / Gradle (backend) ----------
+.gradle/
+**/build/
+!**/src/**/build/
+out/
+*.class
+!gradle/wrapper/gradle-wrapper.jar
+# openapi-generator output
+backend/generated/
+
+# ---------- IDE ----------
+.idea/
+*.iml
+*.ipr
+*.iws
+.vscode/*
+!.vscode/extensions.json
+!.vscode/settings.json
+
+# ---------- Secrets / env ----------
+.env
+.env.*
+!.env.example
+*.pem
+*.p12
+
+# ---------- Logs / local data ----------
+*.log
+infra/data/
