@@ -1,0 +1,7 @@
+spring:
+  application:
+    name: gotrip-api
+  docker:
+    compose:
+      file: ../infra/compose.yaml
+      lifecycle-management: start-only
