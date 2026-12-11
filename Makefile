@@ -1,0 +1,41 @@
+# GoTrip — คำสั่งที่ใช้บ่อย (รันจากราก repo)
+# พิมพ์ `make` เฉย ๆ เพื่อดูรายการคำสั่ง
+
+COMPOSE := docker compose -f infra/compose.yaml
+BACKEND := backend
+
+.DEFAULT_GOAL := help
+.PHONY: help env up down logs ps psql dev test reset-db
+
+help: ## แสดงรายการคำสั่ง
+	@grep -E '^[a-zA-Z_-]+:.*?## ' $(MAKEFILE_LIST) | awk 'BEGIN {FS = ":.*?## "}; {printf "  \033[36m%-10s\033[0m %s\n", $$1, $$2}'
+
+env: ## สร้าง infra/.env จาก .env.example (ถ้ายังไม่มี)
+	@test -f infra/.env || (cp infra/.env.example infra/.env && echo "สร้าง infra/.env แล้ว")
+
+up: env ## เปิด Postgres และ Mailpit แล้วรอจนพร้อม
+	$(COMPOSE) up -d --wait
+	@echo "พร้อมแล้ว · Mailpit: http://localhost:8025 · ดู port ทั้งหมดใน infra/.env"
+
+down: ## ปิด container (ข้อมูลในฐานข้อมูลยังอยู่)
+	$(COMPOSE) down
+
+logs: ## ดู log ของ container แบบต่อเนื่อง
+	$(COMPOSE) logs -f
+
+ps: ## ดูสถานะ container
+	$(COMPOSE) ps
+
+psql: ## เข้า psql ของฐานข้อมูล dev
+	$(COMPOSE) exec postgres sh -c 'psql -U "$$POSTGRES_USER" "$$POSTGRES_DB"'
+
+dev: up ## เปิด container แล้วรัน Backend (http://localhost:8080)
+	cd $(BACKEND) && ./gradlew bootRun
+
+test: ## รัน test ของ Backend (ต้องเปิด Docker)
+	cd $(BACKEND) && ./gradlew test
+
+reset-db: ## ลบข้อมูลในฐานข้อมูล dev ทั้งหมด แล้วเปิดใหม่
+	@read -p "ลบข้อมูล dev ทั้งหมด? [y/N] " ans && [ "$$ans" = y ]
+	$(COMPOSE) down -v
+	$(COMPOSE) up -d --wait
