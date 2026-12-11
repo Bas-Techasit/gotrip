@@ -24,7 +24,13 @@
 
 ## เริ่มใช้งาน
 
-_จะเพิ่มเมื่อจบ M0 (`make dev`, `make test`)_
+```bash
+make up      # เปิด Postgres + Mailpit
+make dev     # รัน Backend ที่ http://localhost:8080
+make test    # รัน test
+```
+
+พิมพ์ `make` เพื่อดูคำสั่งทั้งหมด · Mailpit: http://localhost:8025
 
 ## เอกสาร
 
