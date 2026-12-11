@@ -39,3 +39,10 @@ reset-db: ## ลบข้อมูลในฐานข้อมูล dev ท�
 	@read -p "ลบข้อมูล dev ทั้งหมด? [y/N] " ans && [ "$$ans" = y ]
 	$(COMPOSE) down -v
 	$(COMPOSE) up -d --wait
+
+lint-api: ## ตรวจ api/openapi.yaml ด้วย Redocly (ต้องมี Node.js)
+	npx --yes @redocly/cli@latest lint
+
+docs-api: ## สร้างหน้าเอกสาร API เป็น build/api-docs.html แล้วเปิดดู
+	npx --yes @redocly/cli@latest build-docs gotrip@v1 -o build/api-docs.html
+	open build/api-docs.html

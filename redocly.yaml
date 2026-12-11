@@ -1,0 +1,19 @@
+# ตั้งค่า Redocly CLI สำหรับตรวจ api/openapi.yaml
+# รัน: make lint-api  (หรือ npx @redocly/cli@latest lint)
+apis:
+  gotrip@v1:
+    root: api/openapi.yaml
+
+extends:
+  - recommended
+
+rules:
+  # โปรเจคจบ ยังไม่ได้เลือก license — เปิดเมื่อเพิ่ม LICENSE ใน repo
+  info-license: off
+  # โปรเจคนี้รันบน localhost เท่านั้น server จึงต้องเป็น localhost
+  no-server-example.com: off
+  # ตอนนี้มีแค่ /api/v1/status ซึ่งเป็น endpoint สาธารณะที่ไม่มีกรณี 4xx
+  # เปลี่ยนเป็น error ใน E2 เมื่อ endpoint ที่ต้อง login ทุกตัวมี 401
+  operation-4xx-response: off
+  # บังคับให้ทุก operation มี operationId (ใช้ตั้งชื่อ method ใน Swift client และ Spring interface)
+  operation-operationId: error
