@@ -1,0 +1,60 @@
+name: Story
+description: สิ่งที่ผู้ใช้ทำได้ 1 เรื่อง (มีทั้ง API และหน้าจอในตัว)
+title: "US-XX "
+labels: ["type:feat"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        กรอกให้ครบตาม **Definition of Ready** ก่อนย้ายเข้า Ready
+        หลังสร้าง: ใส่ label `area:*` `P*` `size:*`, เลือก milestone และผูกเป็น sub-issue ของ Epic
+  - type: textarea
+    id: story
+    attributes:
+      label: User story
+      description: ในฐานะ… ฉันอยาก… เพื่อ…
+      placeholder: ในฐานะผู้วางแผน ฉันอยากย้ายสถานที่ไปวันอื่น เพื่อปรับแผนตามสถานการณ์
+    validations:
+      required: true
+  - type: textarea
+    id: acceptance
+    attributes:
+      label: เกณฑ์ยอมรับ
+      description: แบบ Given / When / Then ข้อละบรรทัด
+      value: |
+        - [ ] **Given** … **When** … **Then** …
+        - [ ] **Given** … **When** … **Then** …
+    validations:
+      required: true
+  - type: input
+    id: boards
+    attributes:
+      label: บอร์ดใน UI สี
+      description: ชื่อบอร์ดทุกสถานะที่ต้องทำ
+      placeholder: TripPlan - MoveToDay - Sheet, AfterMoveToDay
+    validations:
+      required: true
+  - type: textarea
+    id: api
+    attributes:
+      label: API ที่เกี่ยวข้อง
+      description: endpoint ที่ต้องเพิ่มหรือแก้ใน api/openapi.yaml (ไม่มีให้เขียนว่า "ไม่มี")
+      placeholder: PATCH /api/v1/trips/{tripId}/stops/{stopId}
+    validations:
+      required: true
+  - type: input
+    id: prd
+    attributes:
+      label: อ้างอิง PRD
+      placeholder: PRD ข้อ 6 US-13
+  - type: dropdown
+    id: size
+    attributes:
+      label: ขนาด
+      description: ใหญ่กว่า L ต้องแตกเป็นหลาย Story
+      options:
+        - S (ไม่เกินครึ่งวัน)
+        - M (ไม่เกิน 2 วัน)
+        - L (ไม่เกิน 5 วัน)
+    validations:
+      required: true

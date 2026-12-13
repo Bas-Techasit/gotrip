@@ -1,0 +1,30 @@
+name: Task
+description: งานเทคนิคที่ผู้ใช้ไม่เห็นโดยตรง (ตั้งค่า, CI, refactor, dependency, เอกสาร)
+labels: ["type:chore"]
+body:
+  - type: textarea
+    id: what
+    attributes:
+      label: ทำอะไร และทำไม
+      placeholder: ตั้ง openapi-generator ฝั่ง Spring เพื่อให้ controller ต้อง implement ตามสัญญา
+    validations:
+      required: true
+  - type: textarea
+    id: done
+    attributes:
+      label: เสร็จเมื่อ
+      value: |
+        - [ ]
+        - [ ]
+    validations:
+      required: true
+  - type: dropdown
+    id: size
+    attributes:
+      label: ขนาด
+      options:
+        - S (ไม่เกินครึ่งวัน)
+        - M (ไม่เกิน 2 วัน)
+        - L (ไม่เกิน 5 วัน)
+    validations:
+      required: true

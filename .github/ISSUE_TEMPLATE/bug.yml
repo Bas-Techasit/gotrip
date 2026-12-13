@@ -1,0 +1,54 @@
+name: Bug
+description: สิ่งที่ทำงานผิดจากที่ควร
+title: "bug: "
+labels: ["type:bug"]
+body:
+  - type: textarea
+    id: actual
+    attributes:
+      label: เกิดอะไรขึ้น
+      placeholder: กดย้ายสถานที่ไปวัน 2 แล้วสถานที่หายไปจากทั้งสองวัน
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: ควรเป็นอย่างไร
+      placeholder: สถานที่อยู่ท้ายวัน 2 ตาม PRD US-13
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: ขั้นตอนทำซ้ำ
+      value: |
+        1.
+        2.
+        3.
+    validations:
+      required: true
+  - type: dropdown
+    id: area
+    attributes:
+      label: ส่วนที่เกิด
+      options:
+        - iOS
+        - Backend
+        - API (สัญญา)
+        - Infra / CI
+        - ไม่แน่ใจ
+    validations:
+      required: true
+  - type: input
+    id: environment
+    attributes:
+      label: Environment และเวอร์ชัน
+      placeholder: dev · iPhone 17 simulator iOS 27.2 · main @ a1b2c3d (หรือ tag v0.2.0)
+    validations:
+      required: true
+  - type: textarea
+    id: logs
+    attributes:
+      label: Log / ภาพหน้าจอ
+      description: log ของ Backend, ข้อความ error ใน Xcode หรือภาพหน้าจอ
+      render: shell
