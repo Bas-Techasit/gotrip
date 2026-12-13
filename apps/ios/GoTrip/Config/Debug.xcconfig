@@ -1,0 +1,3 @@
+// Debug — ชี้ Backend ที่รันด้วย make dev
+// ใน xcconfig ต้องเขียน // เป็น /$()/ เพราะ // คือคอมเมนต์
+API_BASE_URL = http:/$()/localhost:8080

@@ -1,0 +1,2 @@
+// Staging — ชี้ Backend ที่รันจาก image บน GHCR (make staging)
+API_BASE_URL = http:/$()/localhost:8081
