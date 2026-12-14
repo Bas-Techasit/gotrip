@@ -83,20 +83,20 @@ jobs:
           REDOCLY_TELEMETRY: "off"
 
   # ---------- 4) iOS: build + test บน simulator ----------
+  # รันบน Mac ของเราเอง (self-hosted) เพราะ runner ของ GitHub ยังไม่มี Xcode 27
   ios:
     name: iOS
     needs: changes
     if: needs.changes.outputs.ios == 'true'
-    runs-on: self-hosted
-    env:
-      IOS_DIR: apps/ios/GoTrip
+    runs-on: [self-hosted, macOS]
     steps:
       - uses: actions/checkout@v5
-      - name: XCode version
+      - name: Xcode version
         run: xcodebuild -version
       - name: Find Xcode project
         id: proj
         run: |
+          # หาโฟลเดอร์ .xcodeproj จากไฟล์ที่ commit ไว้ (ไม่ขึ้นกับชื่อไฟล์ข้างใน)
           PROJECT=$(git ls-files apps/ios | grep -o '^.*\.xcodeproj/' | head -n 1 | sed 's:/$::')
           if [ -z "$PROJECT" ]; then
             echo "::error::ไม่พบ .xcodeproj ใน apps/ios ที่ถูก commit ไว้ — ไฟล์ใน apps/ios ที่มีใน branch นี้:"
@@ -110,10 +110,12 @@ jobs:
         run: |
           UDID=$(xcrun simctl list devices available -j \
             | jq -r '[.devices | to_entries[] | select(.key | contains("iOS")) | .value[] | select(.name | startswith("iPhone"))] | last | .udid')
+          if [ -z "$UDID" ] || [ "$UDID" = "null" ]; then
+            echo "::error::ไม่พบ iPhone simulator บนเครื่องนี้"; exit 1
+          fi
           echo "ใช้ simulator: $UDID"
           echo "udid=$UDID" >> "$GITHUB_OUTPUT"
       - name: Build and test
-        working-directory: apps/ios
         run: |
           set -o pipefail
           xcodebuild test \
@@ -123,13 +125,13 @@ jobs:
             -destination "id=${{ steps.sim.outputs.udid }}" \
             -derivedDataPath "$RUNNER_TEMP/DerivedData" \
             CODE_SIGNING_ALLOWED=NO \
-            | tee xcodebuild.log
+            | tee "$RUNNER_TEMP/xcodebuild.log"
       - name: Upload build log
         if: failure()
         uses: actions/upload-artifact@v4
         with:
           name: ios-xcodebuild-log
-          path: apps/ios/xcodebuild.log
+          path: ${{ runner.temp }}/xcodebuild.log
 
   # ---------- 5) รวมผล — ตั้ง job นี้เป็น required check ตัวเดียว ----------
   result:
