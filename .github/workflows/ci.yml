@@ -117,7 +117,7 @@ jobs:
         run: |
           set -o pipefail
           xcodebuild test \
-            -project "${{ steps.proj.outputs.path }}/GoTrip.xcodeproj" \
+            -project "${{ steps.proj.outputs.path }}" \
             -scheme GoTrip \
             -configuration Debug \
             -destination "id=${{ steps.sim.outputs.udid }}" \
