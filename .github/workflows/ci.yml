@@ -1,0 +1,143 @@
+# CI ของ GoTrip — ตรวจทุก PR และทุก push เข้า main
+# รันเฉพาะส่วนที่ถูกแก้ แล้วรวมผลที่ job "CI result" (ตัวเดียวที่ตั้งเป็น required check)
+name: CI
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+  pull-requests: read # ให้ paths-filter อ่านรายการไฟล์ที่แก้ใน PR
+
+# push ใหม่ใน PR เดิม → ยกเลิก run เก่าที่ยังไม่จบ (ประหยัดนาที)
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  # ---------- 1) ดูว่าแก้ส่วนไหน ----------
+  changes:
+    name: Detect changes
+    runs-on: ubuntu-latest
+    outputs:
+      backend: ${{ steps.filter.outputs.backend }}
+      api: ${{ steps.filter.outputs.api }}
+      ios: ${{ steps.filter.outputs.ios }}
+    steps:
+      - uses: actions/checkout@v5
+      - uses: dorny/paths-filter@v3
+        id: filter
+        with:
+          filters: |
+            backend:
+              - 'backend/**'
+              - 'api/**'
+              - '.github/workflows/ci.yml'
+            api:
+              - 'api/**'
+              - 'redocly.yaml'
+              - '.github/workflows/ci.yml'
+            ios:
+              - 'apps/ios/**'
+              - 'api/**'
+              - '.github/workflows/ci.yml'
+
+  # ---------- 2) Backend: compile + test (Testcontainers ใช้ Docker ของ runner) ----------
+  backend:
+    name: Backend
+    needs: changes
+    if: needs.changes.outputs.backend == 'true'
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: backend
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-java@v5
+        with:
+          distribution: temurin
+          java-version: "25"
+      - uses: gradle/actions/setup-gradle@v4 # cache ของ Gradle ให้อัตโนมัติ
+      - name: Build and test
+        run: ./gradlew build --no-daemon
+      - name: Upload test report
+        if: failure()
+        uses: actions/upload-artifact@v4
+        with:
+          name: backend-test-report
+          path: backend/build/reports/tests/test/
+
+  # ---------- 3) สัญญา API: lint ด้วย Redocly ----------
+  api:
+    name: API contract
+    needs: changes
+    if: needs.changes.outputs.api == 'true'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+      - name: Lint openapi.yaml
+        run: npx --yes @redocly/cli@latest lint
+        env:
+          REDOCLY_TELEMETRY: "off"
+
+  # ---------- 4) iOS: build + test บน simulator ----------
+  # รันบน Mac ของเราเอง (self-hosted) เพราะ runner ของ GitHub ยังไม่มี Xcode 27
+  ios:
+    name: iOS
+    needs: changes
+    if: needs.changes.outputs.ios == 'true'
+    runs-on: [self-hosted, macOS]
+    env:
+      SIMULATOR: iPhone 17
+    steps:
+      - uses: actions/checkout@v5
+      - name: Xcode version
+        run: xcodebuild -version
+      - name: Find Xcode project
+        id: proj
+        run: |
+          # หาโฟลเดอร์ .xcodeproj จากไฟล์ที่ commit ไว้ (ไม่ขึ้นกับชื่อไฟล์ข้างใน)
+          PROJECT=$(git ls-files apps/ios | grep -o '^.*\.xcodeproj/' | head -n 1 | sed 's:/$::')
+          if [ -z "$PROJECT" ]; then
+            echo "::error::ไม่พบ .xcodeproj ใน apps/ios ที่ถูก commit ไว้ — ไฟล์ใน apps/ios ที่มีใน branch นี้:"
+            git ls-files apps/ios | head -n 30
+            exit 1
+          fi
+          echo "ใช้ project: $PROJECT"
+          echo "path=$PROJECT" >> "$GITHUB_OUTPUT"
+      - name: Build and test
+        run: |
+          set -o pipefail
+          xcodebuild test \
+            -project "${{ steps.proj.outputs.path }}" \
+            -scheme GoTrip \
+            -configuration Debug \
+            -destination "platform=iOS Simulator,name=$SIMULATOR,OS=latest" \
+            -derivedDataPath "$RUNNER_TEMP/DerivedData" \
+            CODE_SIGNING_ALLOWED=NO \
+            | tee "$RUNNER_TEMP/xcodebuild.log"
+      - name: Upload build log
+        if: failure()
+        uses: actions/upload-artifact@v4
+        with:
+          name: ios-xcodebuild-log
+          path: ${{ runner.temp }}/xcodebuild.log
+
+  # ---------- 5) รวมผล — ตั้ง job นี้เป็น required check ตัวเดียว ----------
+  result:
+    name: CI result
+    needs: [backend, api, ios]
+    if: always()
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check results
+        run: |
+          echo "backend=${{ needs.backend.result }} api=${{ needs.api.result }} ios=${{ needs.ios.result }}"
+          for r in "${{ needs.backend.result }}" "${{ needs.api.result }}" "${{ needs.ios.result }}"; do
+            if [ "$r" = "failure" ] || [ "$r" = "cancelled" ]; then
+              echo "::error::มี job ที่ไม่ผ่าน"; exit 1
+            fi
+          done
+          echo "ผ่านทั้งหมด (skipped = ไม่ได้แก้ส่วนนั้น)"

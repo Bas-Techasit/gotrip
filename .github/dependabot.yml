@@ -1,0 +1,28 @@
+# Dependabot เปิด PR อัปเดต dependency ให้ทุกสัปดาห์ (รวมเป็น PR เดียวต่อระบบ)
+version: 2
+updates:
+  - package-ecosystem: gradle
+    directory: /backend
+    schedule:
+      interval: weekly
+      day: monday
+      timezone: Asia/Bangkok
+    groups:
+      backend:
+        patterns: ["*"]
+    commit-message:
+      prefix: "chore(deps)"
+    labels: ["type:chore", "area:backend"]
+
+  - package-ecosystem: github-actions
+    directory: /
+    schedule:
+      interval: weekly
+      day: monday
+      timezone: Asia/Bangkok
+    groups:
+      actions:
+        patterns: ["*"]
+    commit-message:
+      prefix: "chore(ci)"
+    labels: ["type:chore", "area:infra"]
