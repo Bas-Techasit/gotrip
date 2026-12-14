@@ -94,6 +94,17 @@ jobs:
       - uses: actions/checkout@v5
       - name: XCode version
         run: xcodebuild -version
+      - name: Find Xcode project
+        id: proj
+        run: |
+          PROJECT=$(git ls-files 'apps/ios/**/project.pbxproj' | head -n 1 | xargs -I{} dirname {})
+          if [ -z "$PROJECT" ]; then
+            echo "::error::ไม่พบ .xcodeproj ใน apps/ios ที่ถูก commit ไว้ — ไฟล์ใน apps/ios ที่มีใน branch นี้:"
+            git ls-files apps/ios | head -n 30
+            exit 1
+          fi
+          echo "ใช้ project: $PROJECT"
+          echo "path=$PROJECT" >> "$GITHUB_OUTPUT"
       - name: Pick an iPhone simulator
         id: sim
         run: |
@@ -106,7 +117,7 @@ jobs:
         run: |
           set -o pipefail
           xcodebuild test \
-            -project GoTrip.xcodeproj \
+            -project "${{ steps.proj.outputs.path }}/GoTrip.xcodeproj" \
             -scheme GoTrip \
             -configuration Debug \
             -destination "id=${{ steps.sim.outputs.udid }}" \
