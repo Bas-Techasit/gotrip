@@ -104,7 +104,7 @@ jobs:
       - name: Build and test
         working-directory: apps/ios
         run: |
-          set -o pipefai
+          set -o pipefail
           xcodebuild test \
             -project GoTrip.xcodeproj \
             -scheme GoTrip \
