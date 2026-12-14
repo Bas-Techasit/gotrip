@@ -9,7 +9,7 @@ on:
 
 permissions:
   contents: read
-  pull-requests: read   # ให้ paths-filter อ่านรายการไฟล์ที่แก้ใน PR
+  pull-requests: read # ให้ paths-filter อ่านรายการไฟล์ที่แก้ใน PR
 
 # push ใหม่ใน PR เดิม → ยกเลิก run เก่าที่ยังไม่จบ (ประหยัดนาที)
 concurrency:
@@ -58,8 +58,8 @@ jobs:
       - uses: actions/setup-java@v5
         with:
           distribution: temurin
-          java-version: '25'
-      - uses: gradle/actions/setup-gradle@v4   # cache ของ Gradle ให้อัตโนมัติ
+          java-version: "25"
+      - uses: gradle/actions/setup-gradle@v4 # cache ของ Gradle ให้อัตโนมัติ
       - name: Build and test
         run: ./gradlew build --no-daemon
       - name: Upload test report
@@ -80,27 +80,20 @@ jobs:
       - name: Lint openapi.yaml
         run: npx --yes @redocly/cli@latest lint
         env:
-          REDOCLY_TELEMETRY: 'off'
+          REDOCLY_TELEMETRY: "off"
 
   # ---------- 4) iOS: build + test บน simulator ----------
   ios:
     name: iOS
     needs: changes
     if: needs.changes.outputs.ios == 'true'
-    runs-on: macos-latest
+    runs-on: [self-hosted, macOS]
     env:
-      XCODE_APP: /Applications/Xcode_27.2.app
+      IOS_DIR: apps/ios/GoTrip
     steps:
       - uses: actions/checkout@v5
-      - name: Select Xcode
-        run: |
-          if [ -d "$XCODE_APP" ]; then
-            sudo xcode-select -s "$XCODE_APP"
-          else
-            echo "::warning::ไม่พบ $XCODE_APP บน runner นี้ — ใช้ Xcode ค่าเริ่มต้น"
-            ls -d /Applications/Xcode*.app
-          fi
-          xcodebuild -version
+      - name: XCode version
+        run: xcodebuild -version
       - name: Pick an iPhone simulator
         id: sim
         run: |
@@ -111,12 +104,13 @@ jobs:
       - name: Build and test
         working-directory: apps/ios
         run: |
-          set -o pipefail
+          set -o pipefai
           xcodebuild test \
             -project GoTrip.xcodeproj \
             -scheme GoTrip \
             -configuration Debug \
             -destination "id=${{ steps.sim.outputs.udid }}" \
+            -derivedDataPath "$RUNNER_TEMP/DerivedData" \
             CODE_SIGNING_ALLOWED=NO \
             | tee xcodebuild.log
       - name: Upload build log
