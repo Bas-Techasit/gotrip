@@ -122,7 +122,7 @@ jobs:
             -project "${{ steps.proj.outputs.path }}" \
             -scheme GoTrip \
             -configuration Debug \
-            -destination "id=${{ steps.sim.outputs.udid }}" \
+            -destination "platform=iOS Simulator,name=$SIMULATOR,OS=latest" \
             -derivedDataPath "$RUNNER_TEMP/DerivedData" \
             CODE_SIGNING_ALLOWED=NO \
             | tee "$RUNNER_TEMP/xcodebuild.log"
