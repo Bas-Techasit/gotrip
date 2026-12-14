@@ -87,7 +87,7 @@ jobs:
     name: iOS
     needs: changes
     if: needs.changes.outputs.ios == 'true'
-    runs-on: [self-hosted, macOS]
+    runs-on: self-hosted
     env:
       IOS_DIR: apps/ios/GoTrip
     steps:
