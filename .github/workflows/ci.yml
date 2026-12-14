@@ -97,7 +97,7 @@ jobs:
       - name: Find Xcode project
         id: proj
         run: |
-          PROJECT=$(git ls-files 'apps/ios/**/project.pbxproj' | head -n 1 | xargs -I{} dirname {})
+          PROJECT=$(git ls-files apps/ios | grep -o '^.*\.xcodeproj/' | head -n 1 | sed 's:/$::')
           if [ -z "$PROJECT" ]; then
             echo "::error::ไม่พบ .xcodeproj ใน apps/ios ที่ถูก commit ไว้ — ไฟล์ใน apps/ios ที่มีใน branch นี้:"
             git ls-files apps/ios | head -n 30
