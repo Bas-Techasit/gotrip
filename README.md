@@ -1,4 +1,5 @@
 # GoTrip
+![CI](https://github.com/Bas-Techasit/gotrip/actions/workflows/ci.yml/badge.svg)
 
 แอปวางแผนทริปกับเพื่อนสำหรับ iOS (โปรเจคจบ) — Frontend: SwiftUI · Backend: Java Spring Boot · Database: PostgreSQL
 
@@ -42,3 +43,4 @@ make test    # รัน test
 - ทุกการเปลี่ยนแปลงผ่าน Pull Request และ CI ต้องผ่านก่อน merge
 - ชื่อ branch: `feat/<issue>-<slug>`, `fix/…`, `chore/…`, `docs/…`
 - Commit ตาม [Conventional Commits](https://www.conventionalcommits.org/)
+
