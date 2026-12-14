@@ -89,6 +89,8 @@ jobs:
     needs: changes
     if: needs.changes.outputs.ios == 'true'
     runs-on: [self-hosted, macOS]
+    env:
+      SIMULATOR: iPhone 17
     steps:
       - uses: actions/checkout@v5
       - name: Xcode version
@@ -105,16 +107,6 @@ jobs:
           fi
           echo "ใช้ project: $PROJECT"
           echo "path=$PROJECT" >> "$GITHUB_OUTPUT"
-      - name: Pick an iPhone simulator
-        id: sim
-        run: |
-          UDID=$(xcrun simctl list devices available -j \
-            | jq -r '[.devices | to_entries[] | select(.key | contains("iOS")) | .value[] | select(.name | startswith("iPhone"))] | last | .udid')
-          if [ -z "$UDID" ] || [ "$UDID" = "null" ]; then
-            echo "::error::ไม่พบ iPhone simulator บนเครื่องนี้"; exit 1
-          fi
-          echo "ใช้ simulator: $UDID"
-          echo "udid=$UDID" >> "$GITHUB_OUTPUT"
       - name: Build and test
         run: |
           set -o pipefail
