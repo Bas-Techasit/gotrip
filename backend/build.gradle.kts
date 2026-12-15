@@ -2,16 +2,22 @@ plugins {
 	java
 	id("org.springframework.boot") version "4.2.0"
 	id("io.spring.dependency-management") version "1.1.7"
+
+	id("org.openapi.generator") version "7.28.0"
 }
 
 group = "app.gotrip"
-version = "0.0.1-SNAPSHOT"
+version = "v0.2.0"
 description = "GoTrip REST API (Spring Boot)"
 
 java {
 	toolchain {
 		languageVersion = JavaLanguageVersion.of(25)
 	}
+}
+
+springBoot {
+    buildInfo()
 }
 
 repositories {
@@ -41,4 +47,36 @@ dependencies {
 
 tasks.withType<Test> {
 	useJUnitPlatform()
+}
+
+openApiGenerate {
+    generatorName.set("spring")
+    inputSpec.set("../api/openapi.yaml")
+    outputDir.set(layout.buildDirectory.dir("generated/openapi"))
+    apiPackage.set("app.gotrip.api")
+    modelPackage.set("app.gotrip.api.model")
+    configOptions.set(
+        mapOf(
+            "interfaceOnly" to "true",
+            "useTags" to "true",
+            "skipDefaultInterface" to "true",
+            "useSpringBoot4" to "true",
+            "openApiNullable" to "false",
+            "annotationLibrary" to "none",
+            "documentationProvider" to "none",
+            "useBeanValidation" to "true"
+        )
+    )
+}
+
+sourceSets {
+    main {
+        java {
+            srcDir(layout.buildDirectory.dir("generated/openapi/src/main/java"))
+        }
+    }
+}
+
+tasks.compileJava {
+    dependsOn(tasks.openApiGenerate)
 }
