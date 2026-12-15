@@ -26,7 +26,6 @@ out/
 !gradle/wrapper/gradle-wrapper.jar
 # openapi-generator output
 backend/generated/
-backend/bin/
 
 # ---------- IDE ----------
 .idea/
@@ -36,6 +35,7 @@ backend/bin/
 .vscode/*
 !.vscode/extensions.json
 !.vscode/settings.json
+backend/bin/
 
 # ---------- Secrets / env ----------
 .env
