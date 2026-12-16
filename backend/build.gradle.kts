@@ -7,7 +7,7 @@ plugins {
 }
 
 group = "app.gotrip"
-version = "v0.2.0"
+version = "0.2.0-SNAPSHOT"
 description = "GoTrip REST API (Spring Boot)"
 
 java {
