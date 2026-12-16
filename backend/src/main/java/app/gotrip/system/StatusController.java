@@ -29,7 +29,7 @@ public class StatusController implements SystemApi {
                 new Status(
                         environment.getProperty("spring.application.name", "Unknown"),
                         buildProperties.getVersion(),
-                        Status.EnvironmentEnum.fromValue(environment.matchesProfiles("staging") ? "staging" : "dev"),
+                        environment.matchesProfiles("staging") ? Status.EnvironmentEnum.STAGING : Status.EnvironmentEnum.DEV,
                         OffsetDateTime.now(clock)
                 )
         );
