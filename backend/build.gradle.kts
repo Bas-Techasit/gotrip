@@ -51,7 +51,7 @@ tasks.withType<Test> {
 
 openApiGenerate {
     generatorName.set("spring")
-    inputSpec.set("../api/openapi.yaml")
+    inputSpec.set(layout.projectDirectory.file("../api/openapi.yaml"))
     outputDir.set(layout.buildDirectory.dir("generated/openapi"))
     apiPackage.set("app.gotrip.api")
     modelPackage.set("app.gotrip.api.model")
