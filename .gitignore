@@ -24,8 +24,6 @@ apps/ios/**/GeneratedSources/
 out/
 *.class
 !gradle/wrapper/gradle-wrapper.jar
-# openapi-generator output
-backend/generated/
 
 # ---------- IDE ----------
 .idea/
