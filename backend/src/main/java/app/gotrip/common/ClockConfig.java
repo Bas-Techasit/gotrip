@@ -4,10 +4,10 @@ import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
 
 @Configuration
-public class Clock {
+public class ClockConfig {
 
     @Bean
-    public java.time.Clock getClock(){
+    public java.time.Clock clock(){
         return java.time.Clock.systemUTC();
     }
 }
