@@ -2,8 +2,6 @@ package app.gotrip.system;
 
 import app.gotrip.api.SystemApi;
 import app.gotrip.api.model.Status;
-import app.gotrip.common.ClockConfig;
-import org.springframework.boot.context.config.Profiles;
 import org.springframework.boot.info.BuildProperties;
 import org.springframework.core.env.Environment;
 import org.springframework.http.ResponseEntity;
