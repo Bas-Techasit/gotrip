@@ -19,28 +19,28 @@ public class ErrorTestControllerTest {
     MockMvc mockMvc;
 
     @Test
-    void testNotFound() throws Exception {
+    void should_returnNotFound_whenNotFoundExceptionThrown() throws Exception {
         mockMvc.perform(get("/test/not-found"))
             .andExpect(status().isNotFound())
             .andExpect(content().contentType(MediaType.APPLICATION_PROBLEM_JSON));
     }
 
     @Test
-    void testPathNotFound() throws Exception {
+    void should_returnNotFound_whenPathDoesNotExist() throws Exception {
         mockMvc.perform(get("/test/path-not-found"))
             .andExpect(status().isNotFound())
             .andExpect(content().contentType(MediaType.APPLICATION_PROBLEM_JSON));
     }
 
     @Test
-    void testValidationWithMethodNotAllowed() throws Exception {
+    void should_returnMethodNotAllowed_whenHttpMethodNotSupported() throws Exception {
         mockMvc.perform(get("/test/validation"))
             .andExpect(status().isMethodNotAllowed())
             .andExpect(content().contentType(MediaType.APPLICATION_PROBLEM_JSON));
     }
 
     @Test
-    void testValidationWithInvalidJSONFormat() throws Exception {
+    void should_returnBadRequest_whenRequestBodyIsMalformedJson() throws Exception {
         mockMvc.perform(post("/test/validation")
                 .contentType(MediaType.APPLICATION_JSON)
                 .content("{\"name\":"))
@@ -50,7 +50,7 @@ public class ErrorTestControllerTest {
 
 
     @Test
-    void testValidationWithInvalidInput() throws Exception {
+    void should_returnBadRequest_withFieldErrors_whenValidationFails() throws Exception {
         mockMvc.perform(post("/test/validation")
                 .contentType(MediaType.APPLICATION_JSON)
                 .content("{\"name\":\"\"}"))
@@ -60,7 +60,7 @@ public class ErrorTestControllerTest {
     }
 
     @Test
-    void testBoom() throws Exception {
+    void should_returnInternalServerError_withoutLeakingSensitiveDetails() throws Exception {
         mockMvc.perform(get("/test/boom"))
             .andExpect(status().isInternalServerError())
             .andExpect(content().contentType(MediaType.APPLICATION_PROBLEM_JSON))
