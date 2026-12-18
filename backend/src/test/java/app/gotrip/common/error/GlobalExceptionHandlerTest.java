@@ -15,7 +15,7 @@ import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.
 
 @WebMvcTest(controllers = ErrorTestController.class)
 @ActiveProfiles("dev")
-public class ErrorTestControllerTest {
+public class GlobalExceptionHandlerTest {
 
     @Autowired
     MockMvc mockMvc;
@@ -24,7 +24,8 @@ public class ErrorTestControllerTest {
     void should_returnNotFound_whenNotFoundExceptionThrown() throws Exception {
         mockMvc.perform(get("/test/not-found"))
             .andExpect(status().isNotFound())
-            .andExpect(content().contentType(MediaType.APPLICATION_PROBLEM_JSON));
+            .andExpect(content().contentType(MediaType.APPLICATION_PROBLEM_JSON))
+            .andExpect(jsonPath("$.detail").value("Test Not Found Exception"));
     }
 
     @Test
@@ -66,6 +67,7 @@ public class ErrorTestControllerTest {
         mockMvc.perform(get("/test/boom"))
             .andExpect(status().isInternalServerError())
             .andExpect(content().contentType(MediaType.APPLICATION_PROBLEM_JSON))
+            .andExpect(jsonPath("$.detail").value("เกิดข้อผิดพลาดภายในระบบ กรุณาลองใหม่อีกครั้ง"))
             .andExpect(content().string(not(containsString("secret-db-password"))));
     }
 }
