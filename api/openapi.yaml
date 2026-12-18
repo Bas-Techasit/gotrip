@@ -151,5 +151,3 @@ components:
                 message: ต้องเป็นอีเมลที่ถูกต้อง
               - field: password
                 message: ต้องมีความยาวอย่างน้อย 8 ตัวอักษร
-
-
