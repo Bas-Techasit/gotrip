@@ -10,7 +10,6 @@ import static org.hamcrest.Matchers.containsString;
 import static org.hamcrest.Matchers.not;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.get;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.post;
-import static org.springframework.test.web.servlet.result.MockMvcResultHandlers.print;
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.*;
 
 @WebMvcTest(controllers = ErrorTestController.class)
@@ -41,11 +40,20 @@ public class ErrorTestControllerTest {
     }
 
     @Test
+    void testValidationWithInvalidJSONFormat() throws Exception {
+        mockMvc.perform(post("/test/validation")
+                .contentType(MediaType.APPLICATION_JSON)
+                .content("{\"name\":"))
+            .andExpect(status().isBadRequest())
+            .andExpect(content().contentType(MediaType.APPLICATION_PROBLEM_JSON));
+    }
+
+
+    @Test
     void testValidationWithInvalidInput() throws Exception {
         mockMvc.perform(post("/test/validation")
                 .contentType(MediaType.APPLICATION_JSON)
                 .content("{\"name\":\"\"}"))
-            .andDo(print())
             .andExpect(status().isBadRequest())
             .andExpect(jsonPath("$.errors[0].field").value("name"))
             .andExpect(content().contentType(MediaType.APPLICATION_PROBLEM_JSON));
