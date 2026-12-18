@@ -1,8 +1,9 @@
 package app.gotrip.common.error;
 
-import lombok.extern.slf4j.Slf4j;
 import org.jspecify.annotations.NonNull;
 import org.jspecify.annotations.Nullable;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 import org.springframework.http.*;
 import org.springframework.web.bind.MethodArgumentNotValidException;
 import org.springframework.web.bind.annotation.ExceptionHandler;
@@ -15,13 +16,14 @@ import java.util.Map;
 import java.util.Objects;
 
 @RestControllerAdvice
-@Slf4j
 public class GlobalExceptionHandler extends ResponseEntityExceptionHandler {
 
+    private static final Logger log = LoggerFactory.getLogger(GlobalExceptionHandler.class);
+
     @ExceptionHandler(NotFoundException.class)
-    public ResponseEntity<Object> handleNotFoundException() {
+    public ResponseEntity<Object> handleNotFoundException(NotFoundException ex) {
         ProblemDetail problemDetail = ProblemDetail.forStatus(HttpStatusCode.valueOf(404));
-        problemDetail.setDetail("ข้อมูลที่คุณค้นหาไม่พบ กรุณาตรวจสอบและลองใหม่อีกครั้ง");
+        problemDetail.setDetail(ex.getMessage());
         return ResponseEntity.status(404).body(problemDetail);
     }
 
