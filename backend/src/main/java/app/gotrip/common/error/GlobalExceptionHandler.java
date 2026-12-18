@@ -21,7 +21,6 @@ public class GlobalExceptionHandler extends ResponseEntityExceptionHandler {
     @ExceptionHandler(NotFoundException.class)
     public ResponseEntity<Object> handleNotFoundException() {
         ProblemDetail problemDetail = ProblemDetail.forStatus(HttpStatusCode.valueOf(404));
-        problemDetail.setTitle("ไม่พบข้อมูล");
         problemDetail.setDetail("ข้อมูลที่คุณค้นหาไม่พบ กรุณาตรวจสอบและลองใหม่อีกครั้ง");
         return ResponseEntity.status(404).body(problemDetail);
     }
@@ -30,7 +29,6 @@ public class GlobalExceptionHandler extends ResponseEntityExceptionHandler {
     public ResponseEntity<Object> handleInternalException(Exception ex) {
         log.error(ex.getMessage(), ex);
         ProblemDetail problemDetail = ProblemDetail.forStatus(HttpStatusCode.valueOf(500));
-        problemDetail.setTitle("เกิดข้อผิดพลาด");
         problemDetail.setDetail("เกิดข้อผิดพลาดภายในระบบ กรุณาลองใหม่อีกครั้ง");
         return ResponseEntity.status(HttpStatus.INTERNAL_SERVER_ERROR).body(problemDetail);
     }
