@@ -5,7 +5,7 @@ import jakarta.validation.constraints.NotBlank;
 import org.springframework.web.bind.annotation.*;
 
 @RestController
-@RequestMapping("test")
+@RequestMapping("/test")
 public class ErrorTestController {
 
     public record ValidationRequest(@NotBlank String name) {
