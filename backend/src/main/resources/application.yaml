@@ -1,6 +1,10 @@
 spring:
   application:
     name: gotrip-api
+  mvc:
+    problemdetails:
+      enabled: true
+
   docker:
     compose:
       file: ../infra/compose.yaml
