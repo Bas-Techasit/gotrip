@@ -2,10 +2,8 @@ package app.gotrip.common.error;
 
 import jakarta.validation.Valid;
 import jakarta.validation.constraints.NotBlank;
-import org.springframework.context.annotation.Profile;
 import org.springframework.web.bind.annotation.*;
 
-@Profile("dev")
 @RestController
 @RequestMapping("/test")
 public class ErrorTestController {
