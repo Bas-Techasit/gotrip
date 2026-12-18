@@ -29,7 +29,7 @@ public class GlobalExceptionHandler extends ResponseEntityExceptionHandler {
 
     @ExceptionHandler(Exception.class)
     public ProblemDetail handleInternalException(Exception ex) {
-        log.error(ex.getMessage(), ex);
+        log.error("Unhandled exception", ex);
         ProblemDetail problemDetail = ProblemDetail.forStatus(HttpStatusCode.valueOf(500));
         problemDetail.setDetail("เกิดข้อผิดพลาดภายในระบบ กรุณาลองใหม่อีกครั้ง");
         return problemDetail;
