@@ -21,18 +21,18 @@ public class GlobalExceptionHandler extends ResponseEntityExceptionHandler {
     private static final Logger log = LoggerFactory.getLogger(GlobalExceptionHandler.class);
 
     @ExceptionHandler(NotFoundException.class)
-    public ResponseEntity<Object> handleNotFoundException(NotFoundException ex) {
+    public ProblemDetail handleNotFoundException(NotFoundException ex) {
         ProblemDetail problemDetail = ProblemDetail.forStatus(HttpStatusCode.valueOf(404));
         problemDetail.setDetail(ex.getMessage());
-        return ResponseEntity.status(404).body(problemDetail);
+        return problemDetail;
     }
 
     @ExceptionHandler(Exception.class)
-    public ResponseEntity<Object> handleInternalException(Exception ex) {
+    public ProblemDetail handleInternalException(Exception ex) {
         log.error(ex.getMessage(), ex);
         ProblemDetail problemDetail = ProblemDetail.forStatus(HttpStatusCode.valueOf(500));
         problemDetail.setDetail("เกิดข้อผิดพลาดภายในระบบ กรุณาลองใหม่อีกครั้ง");
-        return ResponseEntity.status(HttpStatus.INTERNAL_SERVER_ERROR).body(problemDetail);
+        return problemDetail;
     }
 
     @Override
