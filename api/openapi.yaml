@@ -29,19 +29,19 @@ tags:
     description: สถานะของระบบ ใช้เช็กว่าแอปเชื่อมต่อ Backend ได้
 
 security:
-  - bearerAuth: []
+  - bearerAuth: [ ]
 
 paths:
   /api/v1/status:
     get:
       operationId: getStatus
-      tags: [system]
+      tags: [ system ]
       summary: ดูสถานะและเวอร์ชันของ API
       description: |
         คืนชื่อบริการ เวอร์ชัน environment และเวลาของเซิร์ฟเวอร์
         แอปใช้ตอนเปิดเพื่อเช็กว่าต่อ Backend ได้ และแสดงเวอร์ชันในเมนู dev
         ไม่ต้องเข้าสู่ระบบ
-      security: []
+      security: [ ]
       responses:
         "200":
           description: API พร้อมใช้งาน
@@ -80,54 +80,74 @@ components:
     Status:
       type: object
       description: สถานะของ API
-      required: [service, version, environment, serverTime]
+      required: [ service, version, environment, serverTime ]
       properties:
         service:
           type: string
           description: ชื่อบริการ
-          examples: [gotrip-api]
+          examples: [ gotrip-api ]
         version:
           type: string
           description: เวอร์ชันของ Backend ตาม SemVer
-          examples: [0.1.0]
+          examples: [ 0.1.0 ]
         environment:
           type: string
           description: environment ที่รันอยู่
-          enum: [dev, staging]
-          examples: [dev]
+          enum: [ dev, staging ]
+          examples: [ dev ]
         serverTime:
           type: string
           format: date-time
           description: เวลาปัจจุบันของเซิร์ฟเวอร์ (UTC)
-          examples: ["2026-12-11T10:30:00Z"]
+          examples: [ "2026-12-11T10:30:00Z" ]
 
     Problem:
       type: object
       description: รายละเอียด error ตาม RFC 7807 (Problem Details for HTTP APIs)
-      required: [type, title, status]
+      required: [ type, title, status ]
       properties:
         type:
           type: string
           format: uri-reference
           description: URI ระบุชนิดของ error ถ้าไม่มีชนิดเฉพาะใช้ about:blank
-          examples: [about:blank]
+          examples: [ about:blank ]
         title:
           type: string
           description: สรุปชนิดของ error สั้น ๆ (เหมือนกันทุกครั้งสำหรับชนิดเดียวกัน)
-          examples: [Not Found]
+          examples: [ Not Found ]
         status:
           type: integer
           format: int32
           minimum: 100
           maximum: 599
           description: HTTP status code
-          examples: [404]
+          examples: [ 404 ]
         detail:
           type: string
           description: คำอธิบายของ error ครั้งนี้ แสดงให้ผู้ใช้เห็นได้
-          examples: [ไม่พบทริปนี้ หรือคุณไม่มีสิทธิ์เข้าถึง]
+          examples: [ ไม่พบทริปนี้ หรือคุณไม่มีสิทธิ์เข้าถึง ]
         instance:
           type: string
           format: uri-reference
           description: path ของ request ที่เกิด error
-          examples: [/api/v1/trips/9b2f4c1e-7a3d-4e8b-a1c2-3d4e5f6a7b8c]
+          examples: [ /api/v1/trips/9b2f4c1e-7a3d-4e8b-a1c2-3d4e5f6a7b8c ]
+        errors:
+          type: array
+          description: เฉพาะตอน validation ไม่ผ่าน
+          items:
+            type: object
+            required: [ field, message ]
+            properties:
+              field:
+                type: string
+                description: ชื่อ field ที่ผิดพลาด
+                examples: [ email, password ]
+              message:
+                type: string
+                description: ข้อความ error ของ field นั้น ๆ
+                examples: [ ต้องเป็นอีเมลที่ถูกต้อง, ต้องมีความยาวอย่างน้อย 8 ตัวอักษร ]
+          examples:
+            - - field: email
+                message: ต้องเป็นอีเมลที่ถูกต้อง
+              - field: password
+                message: ต้องมีความยาวอย่างน้อย 8 ตัวอักษร
