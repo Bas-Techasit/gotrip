@@ -56,6 +56,8 @@ struct ContrastPair: Sendable, CustomTestStringConvertible {
         .init(.textDestructive, "textDestructive", on: .surfaceCard, "surfaceCard", text),
         .init(.textPrimary, "textPrimary", on: .surfaceControl, "surfaceControl", text),
         .init(.textPrimary, "textPrimary", on: .segmentedThumb, "segmentedThumb", text),
+        .init(.brandPrimary, "brandPrimary", on: .surfaceCard, "surfaceCard", text),
+        .init(.brandPrimary, "brandPrimary", on: .surfaceControl, "surfaceControl", text),
 
         // ข้อความบนปุ่มและพื้นสี
         .init(.textOnPrimary, "textOnPrimary", on: .brandPrimary, "brandPrimary", text),
@@ -65,6 +67,7 @@ struct ContrastPair: Sendable, CustomTestStringConvertible {
         .init(.textOnDestructive, "textOnDestructive", on: .statusDestructive, "statusDestructive", text),
         .init(.textOnDestructive, "textOnDestructive", on: .statusDestructivePressed, "statusDestructivePressed", text),
         .init(.textOnInverse, "textOnInverse", on: .surfaceInverse, "surfaceInverse", text),
+        .init(.textOnInverseSecondary, "textOnInverseSecondary", on: .surfaceInverse, "surfaceInverse", text),
         .init(.textOnInverseAccent, "textOnInverseAccent", on: .surfaceInverse, "surfaceInverse", text),
 
         // ป้ายสถานะ
@@ -79,6 +82,7 @@ struct ContrastPair: Sendable, CustomTestStringConvertible {
         .init(.borderInput, "borderInput", on: .surfaceCard, "surfaceCard", nonText),
         .init(.brandPrimary, "brandPrimary", on: .backgroundPrimary, "backgroundPrimary", nonText),
         .init(.statusSuccess, "statusSuccess", on: .surfaceCard, "surfaceCard", nonText),
+        .init(.statusDestructive, "statusDestructive", on: .surfaceCard, "surfaceCard", nonText),
     ]
 
     init(_ foreground: ColorResource, _ foregroundName: String,
