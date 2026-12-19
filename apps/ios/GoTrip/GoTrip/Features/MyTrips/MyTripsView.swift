@@ -23,6 +23,7 @@ struct MyTripsView: View {
                 }
                 .padding(16)
             }
+            .background(.backgroundPrimary)
             .navigationTitle("ทริปของฉัน")
             .refreshable { await refresh() }
             .task { await refresh() }

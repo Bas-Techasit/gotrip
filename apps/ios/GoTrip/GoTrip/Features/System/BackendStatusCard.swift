@@ -13,19 +13,21 @@ struct BackendStatusCard: View {
             VStack(alignment: .leading, spacing: 2) {
                 Text("Backend")
                     .font(.subheadline.weight(.semibold))
+                    .foregroundStyle(.textPrimary)
                 Text(message)
                     .font(.footnote)
-                    .foregroundStyle(.secondary)
+                    .foregroundStyle(.textSecondary)
             }
             Spacer(minLength: 0)
             Button("ลองใหม่") {
                 Task { await onRetry() }
             }
             .buttonStyle(.bordered)
+            .tint(.brandPrimary)
             .disabled(status == .checking)
         }
         .padding(16)
-        .background(.background.secondary, in: .rect(cornerRadius: 20))
+        .background(.surfaceCard, in: .rect(cornerRadius: 20))
         .accessibilityElement(children: .combine)
         .accessibilityLabel("สถานะ Backend: \(message)")
     }
@@ -36,13 +38,12 @@ struct BackendStatusCard: View {
         case .checking:
             ProgressView()
         case .up:
-            // สีระบบไปก่อน — จะเปลี่ยนเป็น token "success" ใน issue Design Token
             Image(systemName: "checkmark.circle.fill")
-                .foregroundStyle(.green)
+                .foregroundStyle(.statusSuccess)
                 .font(.title2)
         case .down, .unreachable:
             Image(systemName: "exclamationmark.triangle.fill")
-                .foregroundStyle(.red)
+                .foregroundStyle(.statusDestructive)
                 .font(.title2)
         }
     }
@@ -65,4 +66,5 @@ struct BackendStatusCard: View {
         BackendStatusCard(status: .unreachable, baseURL: "http://localhost:8080") {}
     }
     .padding()
+    .background(.backgroundPrimary)
 }

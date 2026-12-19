@@ -12,6 +12,8 @@ struct PlaceholderTabView: View {
                 systemImage: systemImage,
                 description: Text("หน้า\(title)จะทำในรอบถัดไป")
             )
+            .frame(maxWidth: .infinity, maxHeight: .infinity)
+            .background(.backgroundPrimary)
             .navigationTitle(title)
         }
     }
