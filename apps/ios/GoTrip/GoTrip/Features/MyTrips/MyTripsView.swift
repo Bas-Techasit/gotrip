@@ -9,7 +9,7 @@ struct MyTripsView: View {
     var body: some View {
         NavigationStack {
             ScrollView {
-                VStack(spacing: 24) {
+                VStack(spacing: Spacing.xl) {
                     BackendStatusCard(
                         status: backendStatus,
                         baseURL: AppConfig.apiBaseURL.absoluteString,
@@ -21,7 +21,7 @@ struct MyTripsView: View {
                         description: Text("รายการทริปจะมาใน M2")
                     )
                 }
-                .padding(16)
+                .padding(Spacing.lg)
             }
             .background(.backgroundPrimary)
             .navigationTitle("ทริปของฉัน")

@@ -8,9 +8,9 @@ struct BackendStatusCard: View {
     let onRetry: () async -> Void
 
     var body: some View {
-        HStack(spacing: 12) {
+        HStack(spacing: Spacing.md) {
             indicator
-            VStack(alignment: .leading, spacing: 2) {
+            VStack(alignment: .leading, spacing: Spacing.xxs) {
                 Text("Backend")
                     .font(.itemTitle)
                     .foregroundStyle(.textPrimary)
@@ -26,8 +26,8 @@ struct BackendStatusCard: View {
             .tint(.brandPrimary)
             .disabled(status == .checking)
         }
-        .padding(16)
-        .background(.surfaceCard, in: .rect(cornerRadius: 20))
+        .padding(Spacing.lg)
+        .background(.surfaceCard, in: .rect(cornerRadius: Radius.lg))
         .accessibilityElement(children: .combine)
         .accessibilityLabel("สถานะ Backend: \(message)")
     }
@@ -59,7 +59,7 @@ struct BackendStatusCard: View {
 }
 
 #Preview("ทุกสถานะ") {
-    VStack(spacing: 12) {
+    VStack(spacing: Spacing.md) {
         BackendStatusCard(status: .checking, baseURL: "http://localhost:8080") {}
         BackendStatusCard(status: .up, baseURL: "http://localhost:8080") {}
         BackendStatusCard(status: .down(status: "DOWN"), baseURL: "http://localhost:8080") {}
