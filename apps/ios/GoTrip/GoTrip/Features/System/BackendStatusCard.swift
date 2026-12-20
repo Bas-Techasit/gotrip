@@ -8,24 +8,26 @@ struct BackendStatusCard: View {
     let onRetry: () async -> Void
 
     var body: some View {
-        HStack(spacing: 12) {
+        HStack(spacing: Spacing.md) {
             indicator
-            VStack(alignment: .leading, spacing: 2) {
+            VStack(alignment: .leading, spacing: Spacing.xxs) {
                 Text("Backend")
-                    .font(.subheadline.weight(.semibold))
+                    .font(.itemTitle)
+                    .foregroundStyle(.textPrimary)
                 Text(message)
-                    .font(.footnote)
-                    .foregroundStyle(.secondary)
+                    .font(.metaText)
+                    .foregroundStyle(.textSecondary)
             }
             Spacer(minLength: 0)
             Button("ลองใหม่") {
                 Task { await onRetry() }
             }
             .buttonStyle(.bordered)
+            .tint(.brandPrimary)
             .disabled(status == .checking)
         }
-        .padding(16)
-        .background(.background.secondary, in: .rect(cornerRadius: 20))
+        .padding(Spacing.lg)
+        .background(.surfaceCard, in: .rect(cornerRadius: Radius.lg))
         .accessibilityElement(children: .combine)
         .accessibilityLabel("สถานะ Backend: \(message)")
     }
@@ -36,13 +38,12 @@ struct BackendStatusCard: View {
         case .checking:
             ProgressView()
         case .up:
-            // สีระบบไปก่อน — จะเปลี่ยนเป็น token "success" ใน issue Design Token
             Image(systemName: "checkmark.circle.fill")
-                .foregroundStyle(.green)
+                .foregroundStyle(.statusSuccess)
                 .font(.title2)
         case .down, .unreachable:
             Image(systemName: "exclamationmark.triangle.fill")
-                .foregroundStyle(.red)
+                .foregroundStyle(.statusDestructive)
                 .font(.title2)
         }
     }
@@ -58,11 +59,12 @@ struct BackendStatusCard: View {
 }
 
 #Preview("ทุกสถานะ") {
-    VStack(spacing: 12) {
+    VStack(spacing: Spacing.md) {
         BackendStatusCard(status: .checking, baseURL: "http://localhost:8080") {}
         BackendStatusCard(status: .up, baseURL: "http://localhost:8080") {}
         BackendStatusCard(status: .down(status: "DOWN"), baseURL: "http://localhost:8080") {}
         BackendStatusCard(status: .unreachable, baseURL: "http://localhost:8080") {}
     }
     .padding()
+    .background(.backgroundPrimary)
 }

@@ -37,6 +37,7 @@ make test    # รัน test
 
 - [PRD](docs/PRD.md)
 - [Architecture Decision Records](docs/adr/)
+- [Color tokens](docs/design/color-tokens.md)
 
 ## วิธีทำงานใน repo นี้
 

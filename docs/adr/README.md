@@ -9,6 +9,7 @@
 | [0002](0002-spring-boot-backend.md) | ใช้ Java Spring Boot เป็น Backend | Accepted | 2026-12-08 |
 | [0003](0003-contract-first-openapi.md) | ออกแบบ API แบบ contract-first ด้วย OpenAPI | Accepted | 2026-12-11 |
 | [0004](0004-mv-pattern.md) | ใช้ MV pattern ในแอป SwiftUI (ไม่ใช้ MVVM) | Accepted | 2026-12-12 |
+| [0005](0005-color-tokens-asset-catalog.md) | เก็บสีของแอปใน Asset Catalog เฉพาะชั้น semantic | Accepted | 2026-12-19 |
 
 ## เขียน ADR ใหม่เมื่อไหร่
 
