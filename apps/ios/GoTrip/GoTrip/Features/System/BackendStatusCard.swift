@@ -12,10 +12,10 @@ struct BackendStatusCard: View {
             indicator
             VStack(alignment: .leading, spacing: 2) {
                 Text("Backend")
-                    .font(.subheadline.weight(.semibold))
+                    .font(.itemTitle)
                     .foregroundStyle(.textPrimary)
                 Text(message)
-                    .font(.footnote)
+                    .font(.metaText)
                     .foregroundStyle(.textSecondary)
             }
             Spacer(minLength: 0)
