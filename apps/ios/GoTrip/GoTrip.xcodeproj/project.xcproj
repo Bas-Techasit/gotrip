@@ -10,6 +10,12 @@
       "Base",
     ],
   },
+  "packages": [
+    {
+      "kind": "local",
+      "path": "../GoTripAPI",
+    },
+  ],
   "files": [
     {
       "kind": "group",
@@ -35,6 +41,7 @@
     },
     { "kind": "folder", "path": "GoTripTests", "target-membership": [ "GoTripTests" ] },
     { "kind": "folder", "path": "GoTripUITests", "target-membership": [ "GoTripUITests" ] },
+    { "kind": "group", "name": "Frameworks" },
     {
       "kind": "group",
       "name": "Products",
@@ -58,6 +65,13 @@
         "compile-sources",
         "frameworks",
         "resources",
+      ],
+      "package-product-members": [
+        {
+          "package": "GoTripAPI",
+          "product-name": "GoTripAPI",
+          "build-phase": { "build-phase": "frameworks" },
+        },
       ],
       "build-settings": {
         "ASSETCATALOG_COMPILER_APPICON_NAME": "AppIcon",
