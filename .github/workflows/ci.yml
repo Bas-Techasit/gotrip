@@ -122,12 +122,25 @@ jobs:
             -derivedDataPath "$RUNNER_TEMP/DerivedData" \
             CODE_SIGNING_ALLOWED=NO \
             | tee "$RUNNER_TEMP/xcodebuild.log"
+      - name: Test GoTripAPI package
+        working-directory: apps/ios/GoTripAPI
+        run: |
+          set -o pipefail
+          xcodebuild test \
+            -scheme GoTripAPI \
+            -destination "platform=iOS Simulator,name=$SIMULATOR,OS=latest" \
+            -skipPackagePluginValidation \
+            -derivedDataPath "$RUNNER_TEMP/DerivedDataAPI" \
+            CODE_SIGNING_ALLOWED=NO \
+            | tee "$RUNNER_TEMP/xcodebuild-api.log"
       - name: Upload build log
         if: failure()
         uses: actions/upload-artifact@v7
         with:
           name: ios-xcodebuild-log
-          path: ${{ runner.temp }}/xcodebuild.log
+          path: |
+            ${{ runner.temp }}/xcodebuild.log
+            ${{ runner.temp }}/xcodebuild-api.log
 
   # ---------- 5) รวมผล — ตั้ง job นี้เป็น required check ตัวเดียว ----------
   result:
