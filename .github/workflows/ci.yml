@@ -108,9 +108,13 @@ jobs:
           echo "ใช้ project: $PROJECT"
           echo "path=$PROJECT" >> "$GITHUB_OUTPUT"
       - name: Build and test
+        # -skipPackagePluginValidation: บน CI ไม่มีใครกด "Trust & Enable" ให้ plugin
+        # ของ swift-openapi-generator ได้ ถ้าไม่ใส่ build จะไม่ผ่าน
         run: |
           set -o pipefail
           xcodebuild test \
+            -skipPackagePluginValidation \
+            -disableAutomaticPackageResolution \
             -project "${{ steps.proj.outputs.path }}" \
             -scheme GoTrip \
             -configuration Debug \
