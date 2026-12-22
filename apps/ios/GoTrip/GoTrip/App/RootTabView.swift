@@ -1,3 +1,4 @@
+import GoTripAPI
 import SwiftUI
 
 /// แท็บหลัก 4 แท็บของแอป ตามหน้า UI สี
@@ -15,7 +16,10 @@ struct RootTabView: View {
                 PlaceholderTabView(title: "กิจกรรม", systemImage: "bell")
             }
             Tab("โปรไฟล์", systemImage: "person.crop.circle") {
-                PlaceholderTabView(title: "โปรไฟล์", systemImage: "person.crop.circle")
+                PlaceholderTabView(
+                    title: "โปรไฟล์",
+                    systemImage: "person.crop.circle"
+                )
             }
         }
     }
@@ -23,5 +27,8 @@ struct RootTabView: View {
 
 #Preview {
     RootTabView()
-        .environment(\.healthService, PreviewHealthService(result: .success(.init(status: "UP"))))
+        .environment(
+            \.api,
+            GoTripAPIClient.make(serverURL: AppConfig.apiBaseURL)
+        )
 }

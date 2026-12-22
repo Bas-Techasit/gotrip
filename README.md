@@ -44,4 +44,5 @@ make test    # รัน test
 - ทุกการเปลี่ยนแปลงผ่าน Pull Request และ CI ต้องผ่านก่อน merge
 - ชื่อ branch: `feat/<issue>-<slug>`, `fix/…`, `chore/…`, `docs/…`
 - Commit ตาม [Conventional Commits](https://www.conventionalcommits.org/)
+- เทสต์ iOS: unit test ใช้ Swift Testing (`@Test`, `#expect`) · UI test และ performance test ใช้ XCTest
 

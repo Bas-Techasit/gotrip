@@ -1,9 +1,10 @@
 import SwiftUI
+import GoTripAPI
 
 /// หน้าทริปของฉัน (ยังเป็นโครงเปล่าใน M0)
 /// MV pattern: View ถือ state ของหน้าเองด้วย @State และดึง service จาก Environment
 struct MyTripsView: View {
-    @Environment(\.healthService) private var healthService
+    @Environment(\.api) private var api
     @State private var backendStatus: BackendStatus = .checking
 
     var body: some View {
@@ -32,16 +33,28 @@ struct MyTripsView: View {
 
     private func refresh() async {
         backendStatus = .checking
-        backendStatus = await BackendStatus.load(using: healthService)
+        backendStatus = await BackendStatus.load(using: api)
     }
 }
 
+#if DEBUG
 #Preview("Backend UP") {
+    let statusSchema = Components.Schemas.Status(
+        service: "gotrip-api",
+        version: "1.2.0",
+        environment: .staging,
+        serverTime: Date()
+    )
+    let okResponse = Operations.getStatus.Output.Ok(
+        body: .json(statusSchema)
+    )
+    
     MyTripsView()
-        .environment(\.healthService, PreviewHealthService(result: .success(.init(status: "UP"))))
+        .environment(\.api, FakeAPI(result: .success(.ok(okResponse))))
 }
+#endif
 
 #Preview("เชื่อมต่อไม่ได้") {
     MyTripsView()
-        .environment(\.healthService, PreviewHealthService(result: .failure(URLError(.cannotConnectToHost))))
+        .environment(\.api, UnavailableAPI())
 }
