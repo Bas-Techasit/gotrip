@@ -26,7 +26,10 @@ let package = Package(
             url: "https://github.com/apple/swift-openapi-urlsession",
             from: "1.0.0"
         ),
-        .package(url: "https://github.com/apple/swift-http-types", from: "1.0.0")
+        .package(
+            url: "https://github.com/apple/swift-http-types",
+            from: "1.0.0"
+        ),
     ],
     targets: [
         // Targets are the basic building blocks of a package, defining a module or a test suite.
@@ -42,16 +45,28 @@ let package = Package(
                     name: "OpenAPIURLSession",
                     package: "swift-openapi-urlsession"
                 ),
-                .product(name: "HTTPTypes", package: "swift-http-types")
+                .product(name: "HTTPTypes", package: "swift-http-types"),
             ],
             swiftSettings: [
                 .enableUpcomingFeature("ApproachableConcurrency")
             ],
-            plugins: [.plugin(name: "OpenAPIGenerator", package: "swift-openapi-generator")],
+            plugins: [
+                .plugin(
+                    name: "OpenAPIGenerator",
+                    package: "swift-openapi-generator"
+                )
+            ],
         ),
         .testTarget(
             name: "GoTripAPITests",
-            dependencies: ["GoTripAPI"],
+            dependencies: [
+                "GoTripAPI",
+                .product(
+                    name: "OpenAPIRuntime",
+                    package: "swift-openapi-runtime"
+                ),
+                .product(name: "HTTPTypes", package: "swift-http-types"),
+            ],
             swiftSettings: [
                 .enableUpcomingFeature("ApproachableConcurrency")
             ],

@@ -3,7 +3,7 @@ import Testing
 
 @testable import GoTripAPI
 
-struct FlexibleISO8601DateTranscoderXCTests {
+struct FlexibleISO8601DateTranscoderTests {
     private let transcoder = FlexibleISO8601DateTranscoder()
 
     @Test("Decode ISO8601 ที่มีเศษวินาที 6 หลัก (Microseconds)")

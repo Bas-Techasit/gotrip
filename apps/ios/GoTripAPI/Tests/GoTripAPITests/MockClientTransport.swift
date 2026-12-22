@@ -1,6 +1,6 @@
 import Foundation
-import HTTPTypes
 import OpenAPIRuntime
+import HTTPTypes
 
 struct MockClientTransport: ClientTransport {
     var statusCode: Int
