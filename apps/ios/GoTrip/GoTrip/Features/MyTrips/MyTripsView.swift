@@ -37,6 +37,7 @@ struct MyTripsView: View {
     }
 }
 
+#if DEBUG
 #Preview("Backend UP") {
     let statusSchema = Components.Schemas.Status(
         service: "gotrip-api",
@@ -47,11 +48,11 @@ struct MyTripsView: View {
     let okResponse = Operations.getStatus.Output.Ok(
         body: .json(statusSchema)
     )
-    let api = FakeAPI(result: .success(.ok(okResponse)))
     
     MyTripsView()
         .environment(\.api, FakeAPI(result: .success(.ok(okResponse))))
 }
+#endif
 
 #Preview("เชื่อมต่อไม่ได้") {
     MyTripsView()

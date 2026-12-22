@@ -13,7 +13,6 @@ nonisolated struct UnavailableAPI: APIProtocol {
     }
 }
 
-#if DEBUG
 nonisolated struct FakeAPI: APIProtocol {
     let result: Result<Operations.getStatus.Output, any Error>
     func getStatus(_ input: Operations.getStatus.Input) async throws
@@ -22,4 +21,3 @@ nonisolated struct FakeAPI: APIProtocol {
         try result.get()
     }
 }
-#endif
