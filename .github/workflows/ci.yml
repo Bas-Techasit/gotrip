@@ -130,6 +130,7 @@ jobs:
             -scheme GoTripAPI \
             -destination "platform=iOS Simulator,name=$SIMULATOR,OS=latest" \
             -skipPackagePluginValidation \
+            -disableAutomaticPackageResolution \
             -derivedDataPath "$RUNNER_TEMP/DerivedDataAPI" \
             CODE_SIGNING_ALLOWED=NO \
             | tee "$RUNNER_TEMP/xcodebuild-api.log"
