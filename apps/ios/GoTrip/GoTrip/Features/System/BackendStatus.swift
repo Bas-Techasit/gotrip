@@ -2,8 +2,7 @@ import Foundation
 import GoTripAPI
 
 enum BackendEnvironment: String {
-    case dev = "dev"
-    case staging = "staging"
+    case dev, staging
 }
 
 /// สถานะการเชื่อมต่อ Backend (Model)
@@ -20,15 +19,18 @@ enum BackendStatus: Equatable, Sendable {
             switch try await service.getStatus() {
             case .ok(let ok):
                 let status = try ok.body.json
-                return .up(
-                    version: status.version,
-                    environment: status.environment == .staging
-                        ? .staging : .dev
-                )
+                let environment: BackendEnvironment =
+                    switch status.environment {
+                    case .dev: .dev
+                    case .staging: .staging
+                    }
+                return .up(version: status.version, environment: environment)
+
             case .internalServerError(let error):
                 return .serverError(
                     detail: try error.body.application_problem_plus_json.detail
                 )
+                
             case .undocumented(let code, _):
                 return serverError(detail: String(code))
             }

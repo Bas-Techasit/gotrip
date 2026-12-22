@@ -45,7 +45,6 @@ let package = Package(
                     name: "OpenAPIURLSession",
                     package: "swift-openapi-urlsession"
                 ),
-                .product(name: "HTTPTypes", package: "swift-http-types"),
             ],
             swiftSettings: [
                 .enableUpcomingFeature("ApproachableConcurrency")

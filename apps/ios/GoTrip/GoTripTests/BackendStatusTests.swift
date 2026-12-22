@@ -5,8 +5,6 @@ import Testing
 
 @testable import GoTrip
 
-/// MV pattern: test ที่ model (BackendStatus) ไม่ใช่ View
-/// ใช้ PreviewHealthService เป็นตัวปลอม ไม่ต้องเปิด Backend จริง
 struct BackendStatusTests {
     @Test(
         "คืนค่า .up พร้อม version และ environment (.staging) เมื่อ API ตอบกลับ 200 OK"
@@ -51,7 +49,7 @@ struct BackendStatusTests {
     @Test("คืนค่า .serverError พร้อม detail เมื่อเกิด Internal Server Error (500)")
     func serverErrorWithDetail() async {
         let problem = Components.Schemas.Problem(
-            _type: "about/blank",
+            _type: "about:blank",
             title: "Internal Server Error",
             status: 500,
             detail: "Database connection timeout"
@@ -89,11 +87,4 @@ struct BackendStatusTests {
     }
 }
 
-nonisolated struct FakeAPI: APIProtocol {
-    let result: Result<Operations.getStatus.Output, any Error>
-    func getStatus(_ input: Operations.getStatus.Input) async throws
-        -> Operations.getStatus.Output
-    {
-        try result.get()
-    }
-}
+

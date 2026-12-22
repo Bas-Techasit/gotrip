@@ -1,10 +1,3 @@
-//
-//  APIEnvironment.swift
-//  GoTrip
-//
-//  Created by Techasit Chinsomrong on 22/12/2569 BE.
-//
-
 import SwiftUI
 import GoTripAPI
 
@@ -19,3 +12,14 @@ nonisolated struct UnavailableAPI: APIProtocol {
         throw URLError(.notConnectedToInternet)
     }
 }
+
+#if DEBUG
+nonisolated struct FakeAPI: APIProtocol {
+    let result: Result<Operations.getStatus.Output, any Error>
+    func getStatus(_ input: Operations.getStatus.Input) async throws
+        -> Operations.getStatus.Output
+    {
+        try result.get()
+    }
+}
+#endif

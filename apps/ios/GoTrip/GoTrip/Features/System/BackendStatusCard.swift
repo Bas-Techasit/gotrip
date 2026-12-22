@@ -51,8 +51,8 @@ struct BackendStatusCard: View {
     private var message: String {
         switch status {
         case .checking: "กำลังเช็ก…"
-        case .up: "UP · \(baseURL)"
-        case .serverError(let detail): "ตอบกลับแต่ไม่พร้อม (\(detail ?? ""))"
+        case .up(let version, let env): "เชื่อมต่อแล้ว · \(version) · \(env.rawValue)"
+        case .serverError(let detail): "ตอบกลับแต่ไม่พร้อม (\(detail ?? "ไม่สามารถระบุรายละเอียดได้"))"
         case .unreachable: "เชื่อมต่อไม่ได้ · รัน make dev แล้วกดลองใหม่"
         }
     }
@@ -68,6 +68,10 @@ struct BackendStatusCard: View {
         ) {}
         BackendStatusCard(
             status: .serverError(detail: "ไม่สามารถเชื่อมต่อได้"),
+            baseURL: "http://localhost:8080"
+        ) {}
+        BackendStatusCard(
+            status: .serverError(detail: nil),
             baseURL: "http://localhost:8080"
         ) {}
         BackendStatusCard(
