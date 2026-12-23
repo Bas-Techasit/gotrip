@@ -8,7 +8,7 @@ BACKEND := backend
 .PHONY: help env up down logs ps psql dev test reset-db lint-code format-code
 
 help: ## แสดงรายการคำสั่ง
-	@grep -E '^[a-zA-Z_-]+:.*?## ' $(MAKEFILE_LIST) | awk 'BEGIN {FS = ":.*?## "}; {printf "  \033[36m%-10s\033[0m %s\n", $$1, $$2}'
+	@grep -E '^[a-zA-Z_-]+:.*?## ' $(MAKEFILE_LIST) | awk 'BEGIN {FS = ":.*?## "}; {printf "  \033[36m%-12s\033[0m %s\n", $$1, $$2}'
 
 env: ## สร้าง infra/.env จาก .env.example (ถ้ายังไม่มี)
 	@test -f infra/.env || (cp infra/.env.example infra/.env && echo "สร้าง infra/.env แล้ว")
