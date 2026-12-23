@@ -30,7 +30,7 @@ enum BackendStatus: Equatable, Sendable {
                 return .serverError(
                     detail: try error.body.application_problem_plus_json.detail
                 )
-                
+
             case .undocumented(let code, _):
                 return serverError(detail: String(code))
             }

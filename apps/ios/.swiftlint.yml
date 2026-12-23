@@ -1,0 +1,13 @@
+excluded:
+  - GoTripAPI/.build
+
+# มี comma ท้าย array หลายบรรทัด เวลาเพิ่มแถวแล้ว diff สะอาด
+trailing_comma:
+  mandatory_comma: true
+# Xcode วาง { ไว้บรรทัดใหม่เมื่อ signature ยาวหลายบรรทัด
+opening_brace:
+  ignore_multiline_function_signatures: true
+# ให้ใช้ sm, md, up, ok ได้
+identifier_name:
+  min_length: 2
+line_length: 120

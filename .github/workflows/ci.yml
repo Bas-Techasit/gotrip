@@ -5,7 +5,7 @@ name: CI
 on:
   pull_request:
   push:
-    branches: [main]
+    branches: [ main ]
 
 permissions:
   contents: read
@@ -67,7 +67,7 @@ jobs:
         uses: actions/upload-artifact@v7
         with:
           name: backend-test-report
-          path: backend/build/reports/tests/test/
+          path: backend/build/reports/
 
   # ---------- 3) สัญญา API: lint ด้วย Redocly ----------
   api:
@@ -88,7 +88,7 @@ jobs:
     name: iOS
     needs: changes
     if: needs.changes.outputs.ios == 'true'
-    runs-on: [self-hosted, macOS]
+    runs-on: [ self-hosted, macOS ]
     env:
       SIMULATOR: iPhone 17
     steps:
@@ -143,17 +143,34 @@ jobs:
             ${{ runner.temp }}/xcodebuild.log
             ${{ runner.temp }}/xcodebuild-api.log
 
+  # ---------- 5) iOS: lint ด้วย SwiftLint ----------
+  swiftlint:
+    name: SwiftLint
+    needs: changes
+    if: needs.changes.outputs.ios == 'true'
+    runs-on: ubuntu-latest
+    env:
+      SWIFTLINT_VERSION: 0.65.1
+    steps:
+      - uses: actions/checkout@v7
+      - name: Lint
+        run: |
+          curl -fsSL -o "$RUNNER_TEMP/swiftlint.zip" \
+            "https://github.com/realm/SwiftLint/releases/download/$SWIFTLINT_VERSION/swiftlint_linux_amd64.zip"
+          unzip -q "$RUNNER_TEMP/swiftlint.zip" swiftlint-static -d "$RUNNER_TEMP"
+          "$RUNNER_TEMP/swiftlint-static" lint --strict --reporter github-actions-logging apps/ios
+
   # ---------- 5) รวมผล — ตั้ง job นี้เป็น required check ตัวเดียว ----------
   result:
     name: CI result
-    needs: [backend, api, ios]
+    needs: [ backend, api, ios, swiftlint ]
     if: always()
     runs-on: ubuntu-latest
     steps:
       - name: Check results
         run: |
-          echo "backend=${{ needs.backend.result }} api=${{ needs.api.result }} ios=${{ needs.ios.result }}"
-          for r in "${{ needs.backend.result }}" "${{ needs.api.result }}" "${{ needs.ios.result }}"; do
+          echo "backend=${{ needs.backend.result }} api=${{ needs.api.result }} ios=${{ needs.ios.result }} swiftlint=${{ needs.swiftlint.result }}"
+          for r in "${{ needs.backend.result }}" "${{ needs.api.result }}" "${{ needs.ios.result }}" "${{ needs.swiftlint.result }}"; do
             if [ "$r" = "failure" ] || [ "$r" = "cancelled" ]; then
               echo "::error::มี job ที่ไม่ผ่าน"; exit 1
             fi

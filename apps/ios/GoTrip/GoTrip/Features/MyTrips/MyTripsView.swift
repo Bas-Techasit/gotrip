@@ -48,7 +48,7 @@ struct MyTripsView: View {
     let okResponse = Operations.getStatus.Output.Ok(
         body: .json(statusSchema)
     )
-    
+
     MyTripsView()
         .environment(\.api, FakeAPI(result: .success(.ok(okResponse))))
 }

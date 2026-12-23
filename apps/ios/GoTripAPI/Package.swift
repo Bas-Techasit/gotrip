@@ -11,7 +11,7 @@ let package = Package(
         .library(
             name: "GoTripAPI",
             targets: ["GoTripAPI"]
-        )
+        ),
     ],
     dependencies: [
         .package(
@@ -53,7 +53,7 @@ let package = Package(
                 .plugin(
                     name: "OpenAPIGenerator",
                     package: "swift-openapi-generator"
-                )
+                ),
             ],
         ),
         .testTarget(
