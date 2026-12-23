@@ -1,5 +1,7 @@
 plugins {
     java
+    jacoco
+
     id("org.springframework.boot") version "4.2.0"
 
     id("io.spring.dependency-management") version "1.1.7"
@@ -53,6 +55,32 @@ tasks.withType<Test> {
     useJUnitPlatform()
 }
 
+
+val coverageClasses = sourceSets.main.get().output.classesDirs.asFileTree.matching {
+    exclude("app/gotrip/api/**", "app/gotrip/GotripApiApplication.class")
+}
+
+tasks.jacocoTestReport {
+    dependsOn(tasks.test)
+    classDirectories.setFrom(coverageClasses)
+}
+
+tasks.jacocoTestCoverageVerification {
+    dependsOn(tasks.jacocoTestReport)
+    classDirectories.setFrom(coverageClasses)
+    violationRules {
+        rule {
+            limit {
+                minimum = BigDecimal.valueOf(0.7)
+            }
+        }
+    }
+}
+
+tasks.check {
+    dependsOn(tasks.jacocoTestCoverageVerification)
+}
+
 openApiGenerate {
     generatorName.set("spring")
     inputSpec.set(layout.projectDirectory.file("../api/openapi.yaml"))
@@ -92,3 +120,5 @@ spotless {
 tasks.compileJava {
     dependsOn(tasks.openApiGenerate)
 }
+
+
