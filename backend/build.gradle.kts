@@ -6,6 +6,7 @@ plugins {
 
     id("org.openapi.generator") version "7.28.0"
 
+    id("com.diffplug.spotless") version "8.12.0"
 }
 
 group = "app.gotrip"
@@ -77,6 +78,14 @@ sourceSets {
         java {
             srcDir(layout.buildDirectory.dir("generated/openapi/src/main/java"))
         }
+    }
+}
+
+spotless {
+    java {
+        target("src/*/java/**/*.java")
+        googleJavaFormat().aosp()
+        removeUnusedImports()
     }
 }
 
