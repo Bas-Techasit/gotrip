@@ -7,7 +7,7 @@ import org.springframework.context.annotation.Configuration;
 public class ClockConfig {
 
     @Bean
-    public java.time.Clock clock(){
+    public java.time.Clock clock() {
         return java.time.Clock.systemUTC();
     }
 }

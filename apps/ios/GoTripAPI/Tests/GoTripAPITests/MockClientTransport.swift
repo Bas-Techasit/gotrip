@@ -19,7 +19,7 @@ struct MockClientTransport: ClientTransport {
             status: .init(code: statusCode),
             headerFields: [.contentType: contentType]
         )
-        
+
         let responseBody = HTTPBody(jsonString)
         return (httpResponse, responseBody)
     }

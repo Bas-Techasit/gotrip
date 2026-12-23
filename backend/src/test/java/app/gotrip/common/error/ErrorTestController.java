@@ -8,8 +8,7 @@ import org.springframework.web.bind.annotation.*;
 @RequestMapping("/test")
 public class ErrorTestController {
 
-    public record ValidationRequest(@NotBlank String name) {
-    }
+    public record ValidationRequest(@NotBlank String name) {}
 
     @GetMapping("/not-found")
     public String testNotFound() {

@@ -1,5 +1,6 @@
 import Testing
 import UIKit
+
 @testable import GoTrip
 
 /// ตรวจว่าคู่สีใน Design Token ผ่าน WCAG AA ทั้งโหมด light และ dark (PRD: Accessibility)
@@ -11,10 +12,7 @@ struct ColorContrastTests {
             Contrast.resolved(pair.foreground, appearance.style),
             Contrast.resolved(pair.background, appearance.style)
         )
-        #expect(
-            ratio >= pair.minimum,
-            "\(pair) ในโหมด \(appearance) ได้ \(ratio.formatted(.number.precision(.fractionLength(2)))):1 ต้องได้อย่างน้อย \(pair.minimum):1"
-        )
+        #expect(ratio >= pair.minimum)
     }
 
     /// กันสูตรเพี้ยน: ดำบนขาวต้องได้ 21:1 และสีเดียวกันต้องได้ 1:1
@@ -24,7 +22,8 @@ struct ColorContrastTests {
     }
 }
 
-enum Appearance: String, CaseIterable, Sendable, CustomStringConvertible, CustomTestStringConvertible {
+enum Appearance: String, CaseIterable, Sendable, CustomStringConvertible,
+    CustomTestStringConvertible {
     case light, dark
 
     var style: UIUserInterfaceStyle { self == .dark ? .dark : .light }
@@ -48,46 +47,224 @@ struct ContrastPair: Sendable, CustomTestStringConvertible {
     /// ไม่ตรวจ textDisabled / surfaceDisabled (WCAG ยกเว้น component ที่ใช้งานไม่ได้) และ borderDefault (เส้นตกแต่ง)
     static let all: [ContrastPair] = [
         // ข้อความบนพื้นหลังหลัก
-        .init(.textPrimary, "textPrimary", on: .backgroundPrimary, "backgroundPrimary", text),
-        .init(.textPrimary, "textPrimary", on: .surfaceCard, "surfaceCard", text),
-        .init(.textSecondary, "textSecondary", on: .backgroundPrimary, "backgroundPrimary", text),
-        .init(.textSecondary, "textSecondary", on: .surfaceCard, "surfaceCard", text),
-        .init(.textDestructive, "textDestructive", on: .backgroundPrimary, "backgroundPrimary", text),
-        .init(.textDestructive, "textDestructive", on: .surfaceCard, "surfaceCard", text),
-        .init(.textPrimary, "textPrimary", on: .surfaceControl, "surfaceControl", text),
-        .init(.textPrimary, "textPrimary", on: .segmentedThumb, "segmentedThumb", text),
-        .init(.brandPrimary, "brandPrimary", on: .surfaceCard, "surfaceCard", text),
-        .init(.brandPrimary, "brandPrimary", on: .surfaceControl, "surfaceControl", text),
+        .init(
+            .textPrimary,
+            "textPrimary",
+            on: .backgroundPrimary,
+            "backgroundPrimary",
+            text
+        ),
+        .init(
+            .textPrimary,
+            "textPrimary",
+            on: .surfaceCard,
+            "surfaceCard",
+            text
+        ),
+        .init(
+            .textSecondary,
+            "textSecondary",
+            on: .backgroundPrimary,
+            "backgroundPrimary",
+            text
+        ),
+        .init(
+            .textSecondary,
+            "textSecondary",
+            on: .surfaceCard,
+            "surfaceCard",
+            text
+        ),
+        .init(
+            .textDestructive,
+            "textDestructive",
+            on: .backgroundPrimary,
+            "backgroundPrimary",
+            text
+        ),
+        .init(
+            .textDestructive,
+            "textDestructive",
+            on: .surfaceCard,
+            "surfaceCard",
+            text
+        ),
+        .init(
+            .textPrimary,
+            "textPrimary",
+            on: .surfaceControl,
+            "surfaceControl",
+            text
+        ),
+        .init(
+            .textPrimary,
+            "textPrimary",
+            on: .segmentedThumb,
+            "segmentedThumb",
+            text
+        ),
+        .init(
+            .brandPrimary,
+            "brandPrimary",
+            on: .surfaceCard,
+            "surfaceCard",
+            text
+        ),
+        .init(
+            .brandPrimary,
+            "brandPrimary",
+            on: .surfaceControl,
+            "surfaceControl",
+            text
+        ),
 
         // ข้อความบนปุ่มและพื้นสี
-        .init(.textOnPrimary, "textOnPrimary", on: .brandPrimary, "brandPrimary", text),
-        .init(.textOnPrimary, "textOnPrimary", on: .brandPrimaryPressed, "brandPrimaryPressed", text),
-        .init(.textOnAccent, "textOnAccent", on: .accentOrange, "accentOrange", text),
-        .init(.textOnAccent, "textOnAccent", on: .accentYellow, "accentYellow", text),
-        .init(.textOnDestructive, "textOnDestructive", on: .statusDestructive, "statusDestructive", text),
-        .init(.textOnDestructive, "textOnDestructive", on: .statusDestructivePressed, "statusDestructivePressed", text),
-        .init(.textOnInverse, "textOnInverse", on: .surfaceInverse, "surfaceInverse", text),
-        .init(.textOnInverseSecondary, "textOnInverseSecondary", on: .surfaceInverse, "surfaceInverse", text),
-        .init(.textOnInverseAccent, "textOnInverseAccent", on: .surfaceInverse, "surfaceInverse", text),
+        .init(
+            .textOnPrimary,
+            "textOnPrimary",
+            on: .brandPrimary,
+            "brandPrimary",
+            text
+        ),
+        .init(
+            .textOnPrimary,
+            "textOnPrimary",
+            on: .brandPrimaryPressed,
+            "brandPrimaryPressed",
+            text
+        ),
+        .init(
+            .textOnAccent,
+            "textOnAccent",
+            on: .accentOrange,
+            "accentOrange",
+            text
+        ),
+        .init(
+            .textOnAccent,
+            "textOnAccent",
+            on: .accentYellow,
+            "accentYellow",
+            text
+        ),
+        .init(
+            .textOnDestructive,
+            "textOnDestructive",
+            on: .statusDestructive,
+            "statusDestructive",
+            text
+        ),
+        .init(
+            .textOnDestructive,
+            "textOnDestructive",
+            on: .statusDestructivePressed,
+            "statusDestructivePressed",
+            text
+        ),
+        .init(
+            .textOnInverse,
+            "textOnInverse",
+            on: .surfaceInverse,
+            "surfaceInverse",
+            text
+        ),
+        .init(
+            .textOnInverseSecondary,
+            "textOnInverseSecondary",
+            on: .surfaceInverse,
+            "surfaceInverse",
+            text
+        ),
+        .init(
+            .textOnInverseAccent,
+            "textOnInverseAccent",
+            on: .surfaceInverse,
+            "surfaceInverse",
+            text
+        ),
 
         // ป้ายสถานะ
-        .init(.onStatusDestructiveSubtle, "onStatusDestructiveSubtle", on: .statusDestructiveSubtle, "statusDestructiveSubtle", text),
-        .init(.onStatusInfoSubtle, "onStatusInfoSubtle", on: .statusInfoSubtle, "statusInfoSubtle", text),
-        .init(.onStatusNeutralSubtle, "onStatusNeutralSubtle", on: .statusNeutralSubtle, "statusNeutralSubtle", text),
-        .init(.onStatusSuccessSubtle, "onStatusSuccessSubtle", on: .statusSuccessSubtle, "statusSuccessSubtle", text),
-        .init(.onStatusWarningSubtle, "onStatusWarningSubtle", on: .statusWarningSubtle, "statusWarningSubtle", text),
+        .init(
+            .onStatusDestructiveSubtle,
+            "onStatusDestructiveSubtle",
+            on: .statusDestructiveSubtle,
+            "statusDestructiveSubtle",
+            text
+        ),
+        .init(
+            .onStatusInfoSubtle,
+            "onStatusInfoSubtle",
+            on: .statusInfoSubtle,
+            "statusInfoSubtle",
+            text
+        ),
+        .init(
+            .onStatusNeutralSubtle,
+            "onStatusNeutralSubtle",
+            on: .statusNeutralSubtle,
+            "statusNeutralSubtle",
+            text
+        ),
+        .init(
+            .onStatusSuccessSubtle,
+            "onStatusSuccessSubtle",
+            on: .statusSuccessSubtle,
+            "statusSuccessSubtle",
+            text
+        ),
+        .init(
+            .onStatusWarningSubtle,
+            "onStatusWarningSubtle",
+            on: .statusWarningSubtle,
+            "statusWarningSubtle",
+            text
+        ),
 
         // ไม่ใช่ข้อความ: เส้นขอบช่องกรอก ไอคอน
-        .init(.borderInput, "borderInput", on: .backgroundPrimary, "backgroundPrimary", nonText),
-        .init(.borderInput, "borderInput", on: .surfaceCard, "surfaceCard", nonText),
-        .init(.brandPrimary, "brandPrimary", on: .backgroundPrimary, "backgroundPrimary", nonText),
-        .init(.statusSuccess, "statusSuccess", on: .surfaceCard, "surfaceCard", nonText),
-        .init(.statusDestructive, "statusDestructive", on: .surfaceCard, "surfaceCard", nonText),
+        .init(
+            .borderInput,
+            "borderInput",
+            on: .backgroundPrimary,
+            "backgroundPrimary",
+            nonText
+        ),
+        .init(
+            .borderInput,
+            "borderInput",
+            on: .surfaceCard,
+            "surfaceCard",
+            nonText
+        ),
+        .init(
+            .brandPrimary,
+            "brandPrimary",
+            on: .backgroundPrimary,
+            "backgroundPrimary",
+            nonText
+        ),
+        .init(
+            .statusSuccess,
+            "statusSuccess",
+            on: .surfaceCard,
+            "surfaceCard",
+            nonText
+        ),
+        .init(
+            .statusDestructive,
+            "statusDestructive",
+            on: .surfaceCard,
+            "surfaceCard",
+            nonText
+        ),
     ]
 
-    init(_ foreground: ColorResource, _ foregroundName: String,
-         on background: ColorResource, _ backgroundName: String,
-         _ minimum: Double) {
+    init(
+        _ foreground: ColorResource,
+        _ foregroundName: String,
+        on background: ColorResource,
+        _ backgroundName: String,
+        _ minimum: Double
+    ) {
         self.foreground = foreground
         self.foregroundName = foregroundName
         self.background = background
@@ -98,22 +275,34 @@ struct ContrastPair: Sendable, CustomTestStringConvertible {
 
 /// สูตร contrast ratio ของ WCAG 2.x
 enum Contrast {
-    static func resolved(_ resource: ColorResource, _ style: UIUserInterfaceStyle) -> UIColor {
-        UIColor(resource: resource).resolvedColor(with: UITraitCollection(userInterfaceStyle: style))
+    static func resolved(
+        _ resource: ColorResource,
+        _ style: UIUserInterfaceStyle
+    ) -> UIColor {
+        UIColor(resource: resource).resolvedColor(
+            with: UITraitCollection(userInterfaceStyle: style)
+        )
     }
 
     static func relativeLuminance(_ color: UIColor) -> Double {
-        var red: CGFloat = 0, green: CGFloat = 0, blue: CGFloat = 0, alpha: CGFloat = 0
+        var red: CGFloat = 0
+        var green: CGFloat = 0
+        var blue: CGFloat = 0
+        var alpha: CGFloat = 0
         color.getRed(&red, green: &green, blue: &blue, alpha: &alpha)
         func linearize(_ channel: CGFloat) -> Double {
-            let c = Double(channel)
-            return c <= 0.04045 ? c / 12.92 : pow((c + 0.055) / 1.055, 2.4)
+            let encoded = Double(channel)
+            return encoded <= 0.04045
+                ? encoded / 12.92 : pow((encoded + 0.055) / 1.055, 2.4)
         }
-        return 0.2126 * linearize(red) + 0.7152 * linearize(green) + 0.0722 * linearize(blue)
+        return 0.2126 * linearize(red) + 0.7152 * linearize(green) + 0.0722
+            * linearize(blue)
     }
 
-    static func ratio(_ a: UIColor, _ b: UIColor) -> Double {
-        let la = relativeLuminance(a), lb = relativeLuminance(b)
-        return (max(la, lb) + 0.05) / (min(la, lb) + 0.05)
+    static func ratio(_ aColor: UIColor, _ bColor: UIColor) -> Double {
+        let luminanceA = relativeLuminance(aColor)
+        let luminanceB = relativeLuminance(bColor)
+        return (max(luminanceA, luminanceB) + 0.05)
+            / (min(luminanceA, luminanceB) + 0.05)
     }
 }

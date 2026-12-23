@@ -86,5 +86,3 @@ struct BackendStatusTests {
         #expect(status == .unreachable)
     }
 }
-
-

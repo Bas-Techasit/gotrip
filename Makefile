@@ -5,10 +5,10 @@ COMPOSE := docker compose -f infra/compose.yaml
 BACKEND := backend
 
 .DEFAULT_GOAL := help
-.PHONY: help env up down logs ps psql dev test reset-db
+.PHONY: help env up down logs ps psql dev test reset-db lint-code format-code
 
 help: ## แสดงรายการคำสั่ง
-	@grep -E '^[a-zA-Z_-]+:.*?## ' $(MAKEFILE_LIST) | awk 'BEGIN {FS = ":.*?## "}; {printf "  \033[36m%-10s\033[0m %s\n", $$1, $$2}'
+	@grep -E '^[a-zA-Z_-]+:.*?## ' $(MAKEFILE_LIST) | awk 'BEGIN {FS = ":.*?## "}; {printf "  \033[36m%-12s\033[0m %s\n", $$1, $$2}'
 
 env: ## สร้าง infra/.env จาก .env.example (ถ้ายังไม่มี)
 	@test -f infra/.env || (cp infra/.env.example infra/.env && echo "สร้าง infra/.env แล้ว")
@@ -46,3 +46,11 @@ lint-api: ## ตรวจ api/openapi.yaml ด้วย Redocly (ต้องม
 docs-api: ## สร้างหน้าเอกสาร API เป็น build/api-docs.html แล้วเปิดดู
 	npx --yes @redocly/cli@latest build-docs gotrip@v1 -o build/api-docs.html
 	open build/api-docs.html
+
+lint-code: ## ตรวจ code ของ iOS ด้วย SwiftLint (ต้องติดตั้ง SwiftLint) และ Java code ด้วย Spotless
+	swiftlint lint --strict apps/ios
+	cd $(BACKEND) && ./gradlew spotlessCheck
+
+format-code: ## จัด format ของ iOS ด้วย SwiftLint และ Java code ด้วย Spotless
+	swiftlint lint --fix apps/ios
+	cd $(BACKEND) && ./gradlew spotlessApply
