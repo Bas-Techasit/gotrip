@@ -2,13 +2,12 @@ package app.gotrip.system;
 
 import app.gotrip.api.SystemApi;
 import app.gotrip.api.model.Status;
+import java.time.Clock;
+import java.time.OffsetDateTime;
 import org.springframework.boot.info.BuildProperties;
 import org.springframework.core.env.Environment;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.RestController;
-
-import java.time.Clock;
-import java.time.OffsetDateTime;
 
 @RestController
 public class StatusController implements SystemApi {
@@ -29,9 +28,9 @@ public class StatusController implements SystemApi {
                 new Status(
                         environment.getProperty("spring.application.name", "Unknown"),
                         buildProperties.getVersion(),
-                        environment.matchesProfiles("staging") ? Status.EnvironmentEnum.STAGING : Status.EnvironmentEnum.DEV,
-                        OffsetDateTime.now(clock)
-                )
-        );
+                        environment.matchesProfiles("staging")
+                                ? Status.EnvironmentEnum.STAGING
+                                : Status.EnvironmentEnum.DEV,
+                        OffsetDateTime.now(clock)));
     }
 }

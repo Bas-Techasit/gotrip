@@ -1,11 +1,9 @@
 package app.gotrip.system;
 
-import app.gotrip.common.ClockConfig;
+import java.util.Properties;
 import org.springframework.boot.info.BuildProperties;
 import org.springframework.boot.test.context.TestConfiguration;
 import org.springframework.context.annotation.Bean;
-
-import java.util.Properties;
 
 @TestConfiguration
 public class StatusTestConfig {
@@ -14,7 +12,8 @@ public class StatusTestConfig {
 
     @Bean
     public java.time.Clock clock() {
-        return java.time.Clock.fixed(java.time.Instant.parse(FIXED_TIME_STR), java.time.ZoneOffset.UTC);
+        return java.time.Clock.fixed(
+                java.time.Instant.parse(FIXED_TIME_STR), java.time.ZoneOffset.UTC);
     }
 
     @Bean
