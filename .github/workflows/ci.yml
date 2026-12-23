@@ -160,7 +160,7 @@ jobs:
           unzip -q "$RUNNER_TEMP/swiftlint.zip" swiftlint-static -d "$RUNNER_TEMP"
           "$RUNNER_TEMP/swiftlint-static" lint --strict --reporter github-actions-logging apps/ios
 
-  # ---------- 5) รวมผล — ตั้ง job นี้เป็น required check ตัวเดียว ----------
+  # ---------- 6) รวมผล — ตั้ง job นี้เป็น required check ตัวเดียว ----------
   result:
     name: CI result
     needs: [ backend, api, ios, swiftlint ]
