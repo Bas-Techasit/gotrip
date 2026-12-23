@@ -22,6 +22,7 @@
 - JDK 25
 - Docker Desktop หรือ OrbStack
 - GitHub CLI (`gh`)
+- SwiftLint (`brew install swiftlint`) ใช้เวอร์ชันเดียวกับ CI (ดู `SWIFTLINT_VERSION` ใน `.github/workflows/ci.yml`)
 
 ## เริ่มใช้งาน
 
@@ -44,5 +45,6 @@ make test    # รัน test
 - ทุกการเปลี่ยนแปลงผ่าน Pull Request และ CI ต้องผ่านก่อน merge
 - ชื่อ branch: `feat/<issue>-<slug>`, `fix/…`, `chore/…`, `docs/…`
 - Commit ตาม [Conventional Commits](https://www.conventionalcommits.org/)
+- ก่อน push ให้รัน `make format-code` เพื่อจัด format code ของ iOS และ Backend แล้วรัน `make lint-code` เพื่อหาจุดที่ต้องแก้เอง
 - เทสต์ iOS: unit test ใช้ Swift Testing (`@Test`, `#expect`) · UI test และ performance test ใช้ XCTest
 
