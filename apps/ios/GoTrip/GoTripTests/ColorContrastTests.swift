@@ -300,9 +300,9 @@ enum Contrast {
     }
 
     static func ratio(_ aColor: UIColor, _ bColor: UIColor) -> Double {
-        let luminaceA = relativeLuminance(aColor)
-        let luminaceB = relativeLuminance(bColor)
-        return (max(luminaceA, luminaceB) + 0.05)
-            / (min(luminaceA, luminaceB) + 0.05)
+        let luminanceA = relativeLuminance(aColor)
+        let luminanceB = relativeLuminance(bColor)
+        return (max(luminanceA, luminanceB) + 0.05)
+            / (min(luminanceA, luminanceB) + 0.05)
     }
 }
