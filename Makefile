@@ -2,7 +2,9 @@
 # พิมพ์ `make` เฉย ๆ เพื่อดูรายการคำสั่ง
 
 COMPOSE := docker compose -f infra/compose.yaml
+COMPOSE_STAGING := docker compose -f infra/compose.staging.yaml
 BACKEND := backend
+VERSION ?= 0.2.0
 
 .DEFAULT_GOAL := help
 .PHONY: help env up down logs ps psql dev test reset-db lint-code format-code
@@ -54,3 +56,9 @@ lint-code: ## ตรวจ code ของ iOS ด้วย SwiftLint (ต้อ�
 format-code: ## จัด format ของ iOS ด้วย SwiftLint และ Java code ด้วย Spotless
 	swiftlint lint --fix apps/ios
 	cd $(BACKEND) && ./gradlew spotlessApply
+
+staging: ## เปิด staging ตาม VERSION แล้วรอจนพร้อม (เช่น make staging VERSION=0.3.0)
+	VERSION=$(VERSION) $(COMPOSE_STAGING) up -d --wait
+
+staging-down: ## ปิด staging (ข้อมูลใน volume ยังอยู่)
+	$(COMPOSE_STAGING) down
