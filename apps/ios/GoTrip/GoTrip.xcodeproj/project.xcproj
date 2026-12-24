@@ -2,7 +2,7 @@
   "default-configuration": "Debug",
   "configurations": [
     { "name": "Debug", "file": "Config/Debug.xcconfig" },
-    "Release",
+    { "name": "Release", "file": "Config/Staging.xcconfig" },
   ],
   "localizations": {
     "development": "en",
@@ -60,6 +60,7 @@
       "product-type": "application",
       "specialized-configurations": [
         { "name": "Debug", "file": "Config/Debug.xcconfig" },
+        { "name": "Release", "file": "Config/Staging.xcconfig" },
       ],
       "build-phases": [
         "compile-sources",
@@ -122,6 +123,7 @@
       "test-host-target": "GoTrip",
       "specialized-configurations": [
         { "name": "Debug", "file": "Config/Debug.xcconfig" },
+        { "name": "Release", "file": "Config/Staging.xcconfig" },
       ],
       "dependencies": [
         "GoTrip",
@@ -161,6 +163,7 @@
       "test-host-target": "GoTrip",
       "specialized-configurations": [
         { "name": "Debug", "file": "Config/Debug.xcconfig" },
+        { "name": "Release", "file": "Config/Staging.xcconfig" },
       ],
       "dependencies": [
         "GoTrip",
