@@ -12,7 +12,7 @@ plugins {
 }
 
 group = "app.gotrip"
-version = "0.2.0-SNAPSHOT"
+version = providers.gradleProperty("releaseVersion").getOrElse("0.2.0-SNAPSHOT")
 description = "GoTrip REST API (Spring Boot)"
 
 java {
@@ -79,6 +79,10 @@ tasks.jacocoTestCoverageVerification {
 
 tasks.check {
     dependsOn(tasks.jacocoTestCoverageVerification)
+}
+
+tasks.bootJar {
+    archiveFileName = "app.jar"
 }
 
 openApiGenerate {

@@ -1,0 +1,43 @@
+name: gotrip-staging
+
+services:
+  api:
+    image: ghcr.io/bas-techasit/gotrip-api:${VERSION:-0.2.0}
+    ports:
+      - "8081:8080"
+    environment:
+      SPRING_PROFILES_ACTIVE: staging
+      SPRING_DATASOURCE_URL: jdbc:postgresql://postgres:5432/${POSTGRES_DB:-gotrip}
+      SPRING_DATASOURCE_USERNAME: ${POSTGRES_USER:-gotrip}
+      SPRING_DATASOURCE_PASSWORD: ${POSTGRES_PASSWORD:-gotrip}
+    depends_on:
+      postgres:
+        condition: service_healthy
+    healthcheck:
+      test: [ "CMD", "bash", "-c", "exec 3<>/dev/tcp/localhost/8080" ]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+      start_period: 20s
+
+  postgres:
+    image: postgres:18
+    environment:
+      POSTGRES_DB: ${POSTGRES_DB:-gotrip}
+      POSTGRES_USER: ${POSTGRES_USER:-gotrip}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-gotrip}
+    volumes:
+      - pgdata:/var/lib/postgresql
+    healthcheck:
+      test: [ "CMD-SHELL", "pg_isready -U $${POSTGRES_USER} -d $${POSTGRES_DB}" ]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+
+  mailpit:
+    image: axllent/mailpit
+    ports:
+     - "8026:8025"
+
+volumes:
+  pgdata:

@@ -68,6 +68,8 @@ jobs:
         with:
           name: backend-test-report
           path: backend/build/reports/
+      - name: Build image
+        run: docker build -t gotrip-api:ci .
 
   # ---------- 3) สัญญา API: lint ด้วย Redocly ----------
   api:
