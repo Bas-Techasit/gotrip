@@ -7,7 +7,7 @@ BACKEND := backend
 VERSION ?= 0.2.0
 
 .DEFAULT_GOAL := help
-.PHONY: help env up down logs ps psql dev test reset-db lint-code format-code
+.PHONY: help env up down logs ps psql dev test reset-db lint-api docs-api lint-code format-code staging staging-down
 
 help: ## แสดงรายการคำสั่ง
 	@grep -E '^[a-zA-Z_-]+:.*?## ' $(MAKEFILE_LIST) | awk 'BEGIN {FS = ":.*?## "}; {printf "  \033[36m%-12s\033[0m %s\n", $$1, $$2}'
