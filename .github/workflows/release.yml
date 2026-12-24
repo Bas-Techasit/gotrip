@@ -2,11 +2,11 @@ name: Release
 
 on:
   push:
-    tags: [ "v*" ]
+    tags: ["v*"]
 
 permissions:
-  contents: write   # สร้าง GitHub Release
-  packages: write   # push image ขึ้น GHCR
+  contents: write # สร้าง GitHub Release
+  packages: write # push image ขึ้น GHCR
 
 jobs:
   release:
@@ -50,4 +50,4 @@ jobs:
             FLAGS+=(--prerelease)
           fi
 
-          gh release create "$GITHUB_REF_NAME" $FLAGS
+          gh release create "$GITHUB_REF_NAME" "${FLAGS[@]}"
