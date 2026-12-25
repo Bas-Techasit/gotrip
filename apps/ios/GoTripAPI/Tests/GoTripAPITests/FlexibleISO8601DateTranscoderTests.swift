@@ -5,6 +5,12 @@ import Testing
 
 struct FlexibleISO8601DateTranscoderTests {
     private let transcoder = FlexibleISO8601DateTranscoder()
+    
+    @Test("decode เศษวินาที 9 หลักได้ (Backend บน Linux ส่งแบบนี้)")
+    func decodeNineDigitFractionalSeconds() throws {
+        let date = try transcoder.decode("2026-12-24T13:43:00.908459383Z")
+        #expect(abs(date.timeIntervalSince1970 - 1_798_119_780.908459) < 0.000_01)
+    }
 
     @Test("Decode ISO8601 ที่มีเศษวินาที 6 หลัก (Microseconds)")
     func decodeSixDigitFractionalSeconds() throws {
