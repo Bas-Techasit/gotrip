@@ -59,7 +59,7 @@ jobs:
         with:
           distribution: temurin
           java-version: "25"
-      - uses: gradle/actions/setup-gradle@v5 # cache ของ Gradle ให้อัตโนมัติ
+      - uses: gradle/actions/setup-gradle@v6 # cache ของ Gradle ให้อัตโนมัติ
       - name: Build and test
         run: ./gradlew build --no-daemon
       - name: Upload test report
