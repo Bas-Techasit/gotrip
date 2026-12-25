@@ -121,7 +121,7 @@ jobs:
             -disableAutomaticPackageResolution \
             -project "${{ steps.proj.outputs.path }}" \
             -scheme GoTrip \
-            -only-testing:GoTripTests
+            -only-testing:GoTripTests \
             -configuration Debug \
             -destination "platform=iOS Simulator,name=$SIMULATOR,OS=latest" \
             -derivedDataPath "$RUNNER_TEMP/DerivedData" \
