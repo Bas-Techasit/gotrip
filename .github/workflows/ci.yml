@@ -5,7 +5,7 @@ name: CI
 on:
   pull_request:
   push:
-    branches: [ main ]
+    branches: [main]
 
 permissions:
   contents: read
@@ -90,7 +90,7 @@ jobs:
     name: iOS
     needs: changes
     if: needs.changes.outputs.ios == 'true'
-    runs-on: [ self-hosted, macOS ]
+    runs-on: [self-hosted, macOS]
     env:
       SIMULATOR: iPhone 17
     steps:
@@ -112,6 +112,8 @@ jobs:
       - name: Build and test
         # -skipPackagePluginValidation: บน CI ไม่มีใครกด "Trust & Enable" ให้ plugin
         # ของ swift-openapi-generator ได้ ถ้าไม่ใส่ build จะไม่ผ่าน
+        # -only-testing: ยังไม่รัน UI test เพราะมีแค่ไฟล์ตัวอย่างและทำให้ CI พังแบบสุ่ม
+        # เอาออกเมื่อเขียน UI test จริง
         run: |
           set -o pipefail
           xcodebuild test \
@@ -119,6 +121,7 @@ jobs:
             -disableAutomaticPackageResolution \
             -project "${{ steps.proj.outputs.path }}" \
             -scheme GoTrip \
+            -only-testing:GoTripTests
             -configuration Debug \
             -destination "platform=iOS Simulator,name=$SIMULATOR,OS=latest" \
             -derivedDataPath "$RUNNER_TEMP/DerivedData" \
@@ -165,7 +168,7 @@ jobs:
   # ---------- 6) รวมผล — ตั้ง job นี้เป็น required check ตัวเดียว ----------
   result:
     name: CI result
-    needs: [ backend, api, ios, swiftlint ]
+    needs: [backend, api, ios, swiftlint]
     if: always()
     runs-on: ubuntu-latest
     steps:
