@@ -27,6 +27,8 @@ servers:
 tags:
   - name: system
     description: สถานะของระบบ ใช้เช็กว่าแอปเชื่อมต่อ Backend ได้
+  - name: sessions
+    description: เข้าสู่ระบบและรับ token สำหรับเรียก endpoint อื่น
 
 security:
   - bearerAuth: [ ]
@@ -52,6 +54,36 @@ paths:
         "500":
           $ref: "#/components/responses/InternalError"
 
+  /api/v1/sessions:
+    post:
+      operationId: createSession
+      tags: [ sessions ]
+      summary: เข้าสู่ระบบและรับ token สำหรับเรียก endpoint อื่น
+      description: |
+        ตรวจชื่อผู้ใช้หรืออีเมลกับรหัสผ่าน แล้วออก JWT อายุ 7 วันพร้อมข้อมูลผู้ใช้
+        ส่ง token ใน header `Authorization: Bearer <token>` เมื่อเรียก endpoint อื่น
+
+        - ไม่มี refresh token หมดอายุแล้วต้องเข้าสู่ระบบใหม่ (ADR 0006)
+        - ไม่ว่าจะไม่มีบัญชีนี้หรือรหัสผ่านผิด จะตอบ 401 ข้อความเดียวกัน
+        - ไม่ต้องเข้าสู่ระบบก่อน
+      security: [ ]
+      requestBody:
+        required: true
+        description: ข้อมูลสำหรับเข้าสู่ระบบ
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/SessionCreate"
+      responses:
+        "201":
+          $ref: "#/components/responses/Session"
+        "400":
+          $ref: "#/components/responses/BadRequest"
+        "401":
+          $ref: "#/components/responses/InvalidCredentials"
+        "500":
+          $ref: "#/components/responses/InternalError"
+
 components:
   securitySchemes:
     bearerAuth:
@@ -59,7 +91,7 @@ components:
       scheme: bearer
       bearerFormat: JWT
       description: |
-        JWT ที่ได้จาก POST /api/v1/sessions (มาใน E2)
+        JWT ที่ได้จาก POST /api/v1/sessions
         ส่งใน header `Authorization: Bearer <token>`
 
   responses:
@@ -76,7 +108,105 @@ components:
             detail: เกิดข้อผิดพลาดในระบบ ลองใหม่อีกครั้ง
             instance: /api/v1/status
 
+    BadRequest:
+      description: "ข้อมูลที่ส่งมาไม่ครบหรือผิดรูปแบบ ดูช่องที่ผิดได้ใน `errors`"
+      content:
+        application/problem+json:
+          schema:
+            $ref: "#/components/schemas/Problem"
+          example:
+            type: about:blank
+            title: Bad Request
+            status: 400
+            detail: ข้อมูลที่ส่งมาไม่ถูกต้อง กรุณาตรวจสอบรายละเอียดและลองใหม่อีกครั้ง
+            instance: /api/v1/sessions
+            errors:
+              - field: password
+                message: ต้องไม่เว้นว่าง
+
+    InvalidCredentials:
+      description: "ชื่อผู้ใช้/อีเมล หรือรหัสผ่านไม่ถูกต้อง โดยไม่บอกว่าผิดช่องไหน"
+      content:
+        application/problem+json:
+          schema:
+            $ref: "#/components/schemas/Problem"
+          example:
+            type: about:blank
+            title: Unauthorized
+            status: 401
+            detail: ชื่อผู้ใช้/อีเมล หรือรหัสผ่านไม่ถูกต้อง
+            instance: /api/v1/sessions
+
+    Session:
+      description: "ขอ session สำเร็จ"
+      content:
+        application/json:
+          schema:
+            $ref: "#/components/schemas/Session"
+          example:
+            accessToken: eyJhbGciOiJIUzI1NiJ9.e30.c2ln
+            expiresAt: "2027-01-02T04:20:00Z"
+            user:
+              id: 9b2f4c1e-7a3d-4e8b-a1c2-3d4e5f6a7b8c
+              username: nont_t
+              displayName: นนท์
   schemas:
+    User:
+      type: object
+      description: "ข้อมูลผู้ใช้"
+      required: [ id, username, displayName ]
+      properties:
+        id:
+          type: string
+          format: uuid
+          description: "รหัสผู้ใช้"
+          examples: [ 9b2f4c1e-7a3d-4e8b-a1c2-3d4e5f6a7b8c ]
+        username:
+          type: string
+          description: "ชื่อผู้ใช้ ไม่ซ้ำกันในระบบ"
+          examples: [ nont_t ]
+        displayName:
+          type: string
+          description: "ชื่อที่แสดงในแอป"
+          examples: [ นนท์ ]
+
+    SessionCreate:
+      type: object
+      description: "ข้อมูลสำหรับการสร้าง session"
+      required: [ identifier, password ]
+      properties:
+        identifier:
+          type: string
+          minLength: 1
+          maxLength: 254
+          description: "ชื่อผู้ใช้/อีเมล"
+          examples: [ nont_t, nont_t@example.com ]
+        password:
+          type: string
+          format: password
+          minLength: 1
+          maxLength: 128
+          description: "รหัสผ่าน"
+          examples: [ correct-horse-battery ]
+
+    Session:
+      type: object
+      description: "ผลของการเข้าสู่ระบบ"
+      required: [ accessToken, expiresAt, user ]
+      properties:
+        accessToken:
+          type: string
+          format: password
+          description: "JWT สำหรับใส่ใน header Authorization"
+          examples: [ eyJhbGciOiJIUzI1NiJ9.e30.c2ln ]
+        expiresAt:
+          type: string
+          format: date-time
+          description: "เวลาที่ token หมดอายุ (UTC)"
+          examples: [ "2027-01-02T04:20:00Z" ]
+        user:
+          $ref: "#/components/schemas/User"
+
     Status:
       type: object
       description: สถานะของ API
@@ -104,7 +234,7 @@ components:
     Problem:
       type: object
       description: รายละเอียด error ตาม RFC 7807 (Problem Details for HTTP APIs)
-      required: [ type, title, status ]
+      required: [ title, status ]
       properties:
         type:
           type: string

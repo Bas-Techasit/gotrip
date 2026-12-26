@@ -19,8 +19,7 @@ struct BackendStatusTests {
         let okResponse = Operations.getStatus.Output.Ok(
             body: .json(statusSchema)
         )
-        let api = FakeAPI(result: .success(.ok(okResponse)))
-
+        let api = FakeAPI(statusResult: .success(.ok(okResponse)))
         let status = await BackendStatus.load(using: api)
 
         #expect(status == .up(version: "1.2.0", environment: .staging))
@@ -39,7 +38,7 @@ struct BackendStatusTests {
         let okResponse = Operations.getStatus.Output.Ok(
             body: .json(statusSchema)
         )
-        let api = FakeAPI(result: .success(.ok(okResponse)))
+        let api = FakeAPI(statusResult: .success(.ok(okResponse)))
 
         let status = await BackendStatus.load(using: api)
 
@@ -57,7 +56,9 @@ struct BackendStatusTests {
         let errorResponse = Components.Responses.InternalError(
             body: .application_problem_plus_json(problem)
         )
-        let api = FakeAPI(result: .success(.internalServerError(errorResponse)))
+        let api = FakeAPI(
+            statusResult: .success(.internalServerError(errorResponse))
+        )
 
         let status = await BackendStatus.load(using: api)
 
@@ -67,7 +68,7 @@ struct BackendStatusTests {
     @Test("คืนค่า .serverError พร้อมเลข status code เมื่อได้รับ undocumented response")
     func undocumentedStatusCode() async {
         let api = FakeAPI(
-            result: .success(
+            statusResult: .success(
                 .undocumented(statusCode: 503, UndocumentedPayload())
             )
         )
@@ -79,7 +80,9 @@ struct BackendStatusTests {
 
     @Test("คืนค่า .unreachable เมื่อการเชื่อมต่อล้มเหลวหรือ throw error")
     func unreachableWhenRequestFails() async {
-        let api = FakeAPI(result: .failure(URLError(.cannotConnectToHost)))
+        let api = FakeAPI(
+            statusResult: .failure(URLError(.cannotConnectToHost))
+        )
 
         let status = await BackendStatus.load(using: api)
 
