@@ -52,10 +52,7 @@ struct MyTripsView: View {
         MyTripsView()
             .environment(
                 \.api,
-                FakeAPI(
-                    statusResult: .success(.ok(okResponse)),
-                    sessionResult: .failure(URLError(.notConnectedToInternet))
-                )
+                FakeAPI(statusResult: .success(.ok(okResponse)))
             )
     }
 #endif
