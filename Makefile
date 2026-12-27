@@ -32,7 +32,7 @@ psql: ## เข้า psql ของฐานข้อมูล dev
 	$(COMPOSE) exec postgres sh -c 'psql -U "$$POSTGRES_USER" "$$POSTGRES_DB"'
 
 dev: up ## เปิด container แล้วรัน Backend (http://localhost:8080)
-	cd $(BACKEND) && ./gradlew bootRun
+	cd $(BACKEND) && set -a && . ../infra/.env && set +a && ./gradlew bootRun
 
 test: ## รัน test ของ Backend (ต้องเปิด Docker)
 	cd $(BACKEND) && ./gradlew test
