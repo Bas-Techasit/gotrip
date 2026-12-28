@@ -10,6 +10,7 @@ services:
       SPRING_DATASOURCE_URL: jdbc:postgresql://postgres:5432/${POSTGRES_DB:-gotrip}
       SPRING_DATASOURCE_USERNAME: ${POSTGRES_USER:-gotrip}
       SPRING_DATASOURCE_PASSWORD: ${POSTGRES_PASSWORD:-gotrip}
+      SEED_USER_PASSWORD: ${SEED_USER_PASSWORD:-}
     depends_on:
       postgres:
         condition: service_healthy
@@ -37,7 +38,7 @@ services:
   mailpit:
     image: axllent/mailpit
     ports:
-     - "8026:8025"
+      - "8026:8025"
 
 volumes:
   pgdata:
